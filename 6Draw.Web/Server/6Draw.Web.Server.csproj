@@ -10,9 +10,14 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="6.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\6Draw.Data\6Draw.Data.csproj" />
     <ProjectReference Include="..\Client\6Draw.Web.Client.csproj" />
     <ProjectReference Include="..\Shared\6Draw.Web.Shared.csproj" />
   </ItemGroup>
