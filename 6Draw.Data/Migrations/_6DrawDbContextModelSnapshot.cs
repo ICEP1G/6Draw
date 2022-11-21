@@ -33,6 +33,9 @@ namespace _6Draw.Data.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("Gain")
+                        .HasColumnType("int");
+
                     b.Property<int?>("SelectedNumberFive")
                         .HasColumnType("int");
 
