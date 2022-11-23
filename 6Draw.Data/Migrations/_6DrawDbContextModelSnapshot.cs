@@ -36,23 +36,9 @@ namespace _6Draw.Data.Migrations
                     b.Property<int>("Gain")
                         .HasColumnType("int");
 
-                    b.Property<int?>("SelectedNumberFive")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SelectedNumberFour")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SelectedNumberOne")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SelectedNumberSix")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SelectedNumberThree")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SelectedNumberTwo")
-                        .HasColumnType("int");
+                    b.Property<string>("Numbers")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
 
                     b.HasKey("Id");
 
@@ -69,28 +55,15 @@ namespace _6Draw.Data.Migrations
 
                     b.Property<string>("AccessCode")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
 
                     b.Property<int>("DrawId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("SelectedNumberFive")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SelectedNumberFour")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SelectedNumberOne")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SelectedNumberSix")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SelectedNumberThree")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SelectedNumberTwo")
-                        .HasColumnType("int");
+                    b.Property<string>("Numbers")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
 
                     b.HasKey("Id");
 
