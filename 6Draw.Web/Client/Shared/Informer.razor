@@ -1,0 +1,32 @@
+﻿@inject IJSRuntime JsRuntime
+
+<section class="ctn-Informer">
+    <div class="InformerShape">
+        <div class="Informer">
+            <label class="InformerText" id="InformerContent">@InformerContent</label>
+        </div>
+    </div>
+</section>
+
+@code {
+
+    private string InformerContent;
+    private string Title;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Title = await JsRuntime.InvokeAsync<string>("getTitle");
+
+        switch (Title)
+        {
+            case ("Index"):
+                InformerContent = "Remaining time before next draw";
+                break;
+            default:
+                InformerContent = "";
+                break;
+        }        
+    }
+
+}
+

@@ -9,7 +9,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "6Draw.Web.Client", "6Draw.W
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "6Draw.Web.Shared", "6Draw.Web\Shared\6Draw.Web.Shared.csproj", "{B08A7504-7992-4590-B00D-5979FAF48DBA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "6Draw.Data", "6Draw.Data\6Draw.Data.csproj", "{DF95DBE7-1839-4D1E-9FD8-8762A30A3F55}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "6Draw.Data", "6Draw.Data\6Draw.Data.csproj", "{DF95DBE7-1839-4D1E-9FD8-8762A30A3F55}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
