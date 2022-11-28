@@ -2,9 +2,64 @@
 @using _6Draw.Web.Shared
 @inject HttpClient Http
 
-<PageTitle>Index</PageTitle>
+@*<PageTitle>Home</PageTitle>*@
 
 
 <section class="ctn-Home-Clock"><CounterClock/></section>
-<div><Informer/></div>
 
+<Informer/>
+
+<section class="ctn-Home-GetYourGrid">
+    <div class="home-GYG-ctn-text">
+        <h3>GET YOUR GRID</h3>
+        <h2 class="colorAnthra">Participate now and <br> maybe gain something <br> who will change your life</h2>
+        <h4 class="colorLightGrey">Select your six numbers in a grid of 49 and get started <br> for a new game changing.</h4>
+        <a class="btn btn-primary" style="margin-top: 32px" href="@NavigationLinkPlayGrid">PLAY</a>
+    </div>
+    <img src="Icons/PlayedGrid2Gradiant2.png" alt="image of a grid to play" style="width: min(100%, 280px); margin: 5% 0;">
+</section>
+
+<section class="ctn-Home-CheckYourResults">
+    <img src="Icons/ResultDrawHolesGradiant.png" alt="image of a magnifier looking to the result of a draw" style="width: min(100%, 280px); margin: 5% 0">
+    <div class="home-CYR-ctn-text">
+        <h3>CHECK YOUR RESULTS</h3>
+        <h2 class="colorWhite">Access the results and <br> see if you're the lucky one <br> who won't need to work again</h2>
+        <h4 class="colorLightLightGrey">Enter the code you've previously received in order to access <br> the results.</h4>
+        <div class="ctn-home-CheckDraw">
+            <AccessCodeBox/>
+        </div>
+    </div>
+</section>
+
+<label >@remainingTime</label>
+
+
+@code {
+    protected PeriodicTimer ohtimer = new(TimeSpan.FromSeconds(300));
+    private int remainingTime = 300;
+    private string numbers { get; set; }
+
+    public async Task GetCounterClockTimeAsync(CancellationToken stoppingToken)
+    {
+        while (await ohtimer.WaitForNextTickAsync(stoppingToken) && !stoppingToken.IsCancellationRequested)
+        {
+            await ClockCountDownAsync();
+        }
+    }
+
+    public async Task<int> ClockCountDownAsync()
+    {
+        remainingTime = remainingTime - 1;
+        return remainingTime;
+    }
+
+
+    private string NavigationLinkPlayGrid { get; set; }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        NavigationLinkPlayGrid = $"https://{Http.BaseAddress.AbsoluteUri}";
+        base.OnAfterRender(firstRender);
+    }
+
+    }

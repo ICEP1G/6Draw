@@ -20,7 +20,6 @@ namespace _6Draw.Web.Server.Controllers
         }
 
 
-
         //[HttpGet]
         //public IEnumerable<WeatherForecast> Get()
         //{
