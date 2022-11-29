@@ -1,3 +1,3 @@
 ﻿function getTitle() {
-    return document.title;
+    return window.document.title;
 }

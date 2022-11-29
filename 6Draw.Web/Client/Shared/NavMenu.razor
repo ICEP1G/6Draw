@@ -3,11 +3,11 @@
     <div class="navBarContent">
         <img src="Icons/SixDraw200px.png" height="72px" style="margin-left: 16px">
         <div class="navBarLinks">
-            <div id="divHome" class="navBarIconTitle" @onclick="GoToLink">
+            <div id="@Home" class="navBarIconTitle" @onclick="() => GoToLink(Home)">
                 <i class="icon6Draw" id="Home">h</i>
                 <label for="Home" style="cursor: pointer" >Home</label>
             </div>
-            <div id="divPlayGrid" class="navBarIconTitle" @onclick="GoToLink">
+            <div id="@PlayGrid" class="navBarIconTitle" @onclick="() => GoToLink(PlayGrid)">
                 <i class="icon6Draw" id="playAGrid">p</i>
                 <label for="playAGrid" style="cursor: pointer" >Play a grid</label>
             </div>      
@@ -16,16 +16,25 @@
 </nav>
 
 @code {
-    [Inject]
-    public NavigationManager Navigation { get; set; }
 
-    [Inject]
-    public IJSRuntime JSRuntime { get; set; }
+    [Inject] public NavigationManager Navigation { get; set; }
+    [Inject] public IJSRuntime JSRuntime { get; set; }
 
-    public async Task GoToLink(EventArgs e)
+    protected string Home { get; private set; } = "Home";
+    protected string PlayGrid { get; private set; } = "PlayGrid";
+
+
+    public async Task GoToLink(string elementId)
     {
+        if (elementId == "Home")
+        {
+            Navigation.NavigateTo("/");
+        }
+        else
+        {
+            Navigation.NavigateTo("/PlayGrid");
+        }
         
-        Navigation.NavigateTo("/PlayGrid");
     }
 
 }

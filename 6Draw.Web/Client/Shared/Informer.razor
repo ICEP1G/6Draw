@@ -1,5 +1,4 @@
-﻿@inject IJSRuntime JsRuntime
-
+﻿
 
 <section class="ctn-Informer">
     <div class="InformerShape">
@@ -15,19 +14,34 @@
 
 @code {
 
+    [Inject]
+    public IJSRuntime JSRuntime { get; set; }
+
     private string InformerContent;
-    private string Title { get; set; }
+    protected string Title { get; private set; }
 
     public async Task ohoh()
     {
-        Title = await JsRuntime.InvokeAsync<string>("getTitle");
+        Title = await JSRuntime.InvokeAsync<string>("getTitle");
     }
+
+    //protected override async Task OnAfterRenderAsync(bool firstRender)
+    //{
+    //    Title = await JsRuntime.InvokeAsync<string>("getTitle");
+    //}
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        Title = await JsRuntime.InvokeAsync<string>("getTitle");
-        
+        Title = await JSRuntime.InvokeAsync<string>("getTitle");
+        await base.OnAfterRenderAsync(firstRender);
     }
+
+    //protected override async void OnParametersSet()
+    //{
+    //    Title = await JsRuntime.InvokeAsync<string>("getTitle");
+    //    Title = "Home";
+    //    base.OnParametersSet();
+    //}
 
     //protected override async Task OnInitializedAsync()
     //{

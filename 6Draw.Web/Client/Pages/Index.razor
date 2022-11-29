@@ -1,8 +1,7 @@
 ﻿@page "/"
 @using _6Draw.Web.Shared
-@inject HttpClient Http
 
-@*<PageTitle>Home</PageTitle>*@
+<PageTitle>Home</PageTitle>
 
 
 <section class="ctn-Home-Clock"><CounterClock/></section>
@@ -14,7 +13,7 @@
         <h3>GET YOUR GRID</h3>
         <h2 class="colorAnthra">Participate now and <br> maybe gain something <br> who will change your life</h2>
         <h4 class="colorLightGrey">Select your six numbers in a grid of 49 and get started <br> for a new game changing.</h4>
-        <a class="btn btn-primary" style="margin-top: 32px" href="@NavigationLinkPlayGrid">PLAY</a>
+        <a id="@PlayGrid" class="btn btn-primary" style="margin-top: 32px" @onclick="() => Navigation.NavigateTo(PlayGrid)">PLAY</a>
     </div>
     <img src="Icons/PlayedGrid2Gradiant2.png" alt="image of a grid to play" style="width: min(100%, 280px); margin: 5% 0;">
 </section>
@@ -31,10 +30,20 @@
     </div>
 </section>
 
+
+
 <label >@remainingTime</label>
 
 
+
 @code {
+
+    [Inject] public HttpClient HttpClient { get; set; }
+    [Inject] public NavigationManager Navigation { get; set; }
+
+    protected string PlayGrid { get; private set; } = "PlayGrid";
+
+
     protected PeriodicTimer ohtimer = new(TimeSpan.FromSeconds(300));
     private int remainingTime = 300;
     private string numbers { get; set; }
@@ -54,12 +63,5 @@
     }
 
 
-    private string NavigationLinkPlayGrid { get; set; }
-
-    protected override void OnAfterRender(bool firstRender)
-    {
-        NavigationLinkPlayGrid = $"https://{Http.BaseAddress.AbsoluteUri}";
-        base.OnAfterRender(firstRender);
-    }
 
     }

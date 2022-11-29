@@ -8,7 +8,7 @@ namespace _6Draw.Web.Server.Services
     public class CounterClockService
     {
 
-        private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(300));
+        private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(1));
 
         //public async Task GetCounterClockTimeAsync(CancellationToken stoppingToken)
         //{
@@ -23,6 +23,7 @@ namespace _6Draw.Web.Server.Services
         //{
         //    return _timer.
         //}
+
 
         public async Task StopTimerAsync()
         {
