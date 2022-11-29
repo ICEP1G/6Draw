@@ -1,12 +1,13 @@
-﻿<nav class="navBar">
+﻿
+<nav class="navBar">
     <div class="navBarContent">
         <img src="Icons/SixDraw200px.png" height="72px" style="margin-left: 16px">
         <div class="navBarLinks">
-            <div class="navBarIconTitle">
+            <div id="divHome" class="navBarIconTitle" @onclick="GoToLink">
                 <i class="icon6Draw" id="Home">h</i>
                 <label for="Home" style="cursor: pointer" >Home</label>
             </div>
-            <div class="navBarIconTitle">
+            <div id="divPlayGrid" class="navBarIconTitle" @onclick="GoToLink">
                 <i class="icon6Draw" id="playAGrid">p</i>
                 <label for="playAGrid" style="cursor: pointer" >Play a grid</label>
             </div>      
@@ -15,5 +16,16 @@
 </nav>
 
 @code {
+    [Inject]
+    public NavigationManager Navigation { get; set; }
+
+    [Inject]
+    public IJSRuntime JSRuntime { get; set; }
+
+    public async Task GoToLink(EventArgs e)
+    {
+        
+        Navigation.NavigateTo("/PlayGrid");
+    }
 
 }
