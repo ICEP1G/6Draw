@@ -1,0 +1,19 @@
+﻿<section class="ctn-ResultGrid-Result">
+    <div class="ctn-ResultGrid-Result-parent">
+        <div class="results-Child-ctn">
+            @{foreach (var result in ResultTab)
+                {
+                    <figure class="ball"><div class="ball-number-@i">@result</div></figure>
+                    i++;
+                }
+
+            }
+        </div>
+        <div class="result-Child-Line"></div>
+    </div>
+</section>
+
+@code {
+    protected int[] ResultTab { get; set; } = new int[] { 8, 13, 25, 18, 30, 42 };
+    protected int i { get; private set; } = 1;
+}

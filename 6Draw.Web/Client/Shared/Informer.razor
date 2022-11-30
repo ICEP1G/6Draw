@@ -3,61 +3,26 @@
 <section class="ctn-Informer">
     <div class="InformerShape">
         <div class="Informer">
-            <label class="InformerText" id="InformerContent">@Title</label>
+            <label class="InformerText" id="InformerContent">@ChildContent</label>
         </div>
     </div>
 </section>
 
-<button class="btn btn-primary" @onclick="@ohoh"></button>
-
-
 
 @code {
 
-    [Inject]
-    public IJSRuntime JSRuntime { get; set; }
+    [Inject] public IJSRuntime JSRuntime { get; set; }
 
-    private string InformerContent;
-    protected string Title { get; private set; }
+    [Parameter] public RenderFragment ChildContent { get; set; }
 
-    public async Task ohoh()
-    {
-        Title = await JSRuntime.InvokeAsync<string>("getTitle");
-    }
 
     //protected override async Task OnAfterRenderAsync(bool firstRender)
     //{
-    //    Title = await JsRuntime.InvokeAsync<string>("getTitle");
+    //    Title = await JSRuntime.InvokeAsync<string>("getTitle");
+    //    await base.OnAfterRenderAsync(firstRender);
     //}
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        Title = await JSRuntime.InvokeAsync<string>("getTitle");
-        await base.OnAfterRenderAsync(firstRender);
-    }
 
-    //protected override async void OnParametersSet()
-    //{
-    //    Title = await JsRuntime.InvokeAsync<string>("getTitle");
-    //    Title = "Home";
-    //    base.OnParametersSet();
-    //}
-
-    //protected override async Task OnInitializedAsync()
-    //{
-    //    Title = await JsRuntime.InvokeAsync<string>("getTitle");
-
-
-    //    //switch (PageTitle.Equals)
-    //    //{
-    //    //    case ("Home"):
-    //    //        InformerContent = "Remaining time before next draw";
-    //    //        break;
-    //    //    default:
-    //    //        InformerContent = "";
-    //    //        break;
-    //    //}        
-        //}
 
 }
 

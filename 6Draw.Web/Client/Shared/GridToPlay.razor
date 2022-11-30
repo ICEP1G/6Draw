@@ -1,0 +1,21 @@
+﻿
+<section class="ctn-GridToPlay">
+    @{for (int i = 1; i <= 49; i++)
+    {
+        <input type="checkbox" hidden class="frameCheckBox" id="@i"><label class="frameNumber" for="@i">@i</label>
+    }}
+</section>
+
+<section class="ctn-PlayReset">
+    <div class="ctn-PlayReset-ctn">
+        <button class="btn btn-primary" @onclick="() => Navigation.NavigateTo(GridPlayed)">PLAY</button>
+        <button class="btn btn-secondary">RESET</button>
+     </div>
+</section>
+
+
+@code {
+    [Inject] public NavigationManager Navigation { get; set; }
+
+    protected string GridPlayed { get; private set; } = "GridPlayed";
+}

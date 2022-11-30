@@ -1,8 +1,11 @@
 ﻿<div class="home-CheckDraw-ctn">
     <input type="text" class="home-CheckDraw-Input">
-    <button class="btn-fusion btn-primary">CHECK</button>
+    <button class="btn-fusion btn-primary" @onclick="() => Navigation.NavigateTo(ResultPage)">CHECK</button>
 </div>
 
 @code {
 
+    [Inject] public NavigationManager Navigation { get; set; }
+
+    protected string ResultPage { get; private set; } = "ResultGrid";
 }

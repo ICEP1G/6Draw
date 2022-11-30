@@ -1,4 +1,4 @@
-﻿<div class="ctn-clock-parent" style="margin-top: 20px">
+﻿<div class="ctn-clock-parent" style="">
     <div class="ctn-clock-child">
         <label class="lbl-clock-text">05</label>
     </div>
@@ -9,5 +9,5 @@
 </div>
 
 @code {
-
+    [Parameter] public RenderFragment ChildContent { get; set; }
 }

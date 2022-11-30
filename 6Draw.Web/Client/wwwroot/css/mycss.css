@@ -533,6 +533,8 @@ input[type="text"] {
     box-shadow: 2px 2px 4px 0 rgb(0 0 0 / 30%);
     position: absolute;
     top: 286px;
+    left: 50%;
+    transform: translate(-50%, 0);
     align-self: center;
     padding: 9px;
     z-index: 6;
@@ -829,7 +831,7 @@ input[type="text"] {
 }
 
 
-.ball-number-one {
+.ball-number-1 {
     width: 68px;
     height: 72px;
     background-color: #fff;
@@ -847,7 +849,7 @@ input[type="text"] {
     box-shadow: inset -4px -4px 12px 0 rgb(0 0 0 /30%);
 }
 
-.ball-number-two {
+.ball-number-2 {
     width: 72px;
     height: 72px;
     background-color: #fff;
@@ -865,7 +867,7 @@ input[type="text"] {
     box-shadow: inset 4px -4px 12px 0 rgb(0 0 0 /30%);
 }
 
-.ball-number-three {
+.ball-number-3 {
     width: 72px;
     height: 72px;
     background-color: #fff;
@@ -883,7 +885,7 @@ input[type="text"] {
     box-shadow: inset -4px -4px 12px 0 rgb(0 0 0 /30%);
 }
 
-.ball-number-four {
+.ball-number-4 {
     width: 72px;
     height: 72px;
     background-color: #fff;
@@ -901,7 +903,7 @@ input[type="text"] {
     box-shadow: inset 0px -4px 12px 0 rgb(0 0 0 /30%);
 }
 
-.ball-number-five {
+.ball-number-5 {
     width: 72px;
     height: 72px;
     background-color: #fff;
@@ -919,7 +921,7 @@ input[type="text"] {
     box-shadow: inset 0px -4px 12px 0 rgb(0 0 0 /30%);
 }
 
-.ball-number-six {
+.ball-number-6 {
     width: 68px;
     height: 68px;
     background-color: #fff;

@@ -1,0 +1,11 @@
+﻿<div class="ctn-numbersPlayed-ctn">
+    @{foreach (var number in PlayedNumbers)
+        {
+            <label class="result-number" >@number</label>
+        }
+    }
+</div>
+
+@code {
+    public int[] PlayedNumbers { get; set; } = new int[] { 6, 10, 25, 30, 42, 45 };
+}

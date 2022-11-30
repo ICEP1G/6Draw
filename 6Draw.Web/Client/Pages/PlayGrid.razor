@@ -1,9 +1,39 @@
 ﻿@page "/PlayGrid"
 @using _6Draw.Web.Shared
-@inject HttpClient Http
+
+<PageTitle>PlayGrid</PageTitle>
+
+<section class="ctn-PlayGrid-Clock">
+    <div class="ctn-PlayGrid-Clock-ctn">
+        <CounterClock></CounterClock>
+    </div>
+</section>
+
+<div class="RedSeparator"></div>
+
+<GridToPlay/>
+
+<section class="ctn-Info">
+    <Gain/>
+    <div class="ctn-Info-HowToPlayGain">
+        <div class="ctn-Info-HowToPlay">
+            <h2 class="colorWhite">How to play</h2>
+            <h4 class="colorLightLightGrey">• Select six number in the grid above</h4>
+            <h4 class="colorLightLightGrey">• Use the RESET button if you want to clear the grid</h4>
+            <h4 class="colorLightLightGrey">• Click on the PLAY button to submit the grid</h4>
+        </div>
+        <div class="ctn-Info-GainGain">
+            <h2 class="colorWhite">Gain</h2>
+            <h4 class="colorLightLightGrey">The gain start at 10€</h4>
+            <h4 class="colorLightLightGrey">Each entry increase the gain by 1€</h4>
+            <h4 class="colorLightLightGrey">The gain is shared fairly between all participants</h4>
+        </div>
+    </div>
+</section>
 
 
 
 @code {
+    [Inject] public HttpClient HttpClient { get; set; }
 
 }

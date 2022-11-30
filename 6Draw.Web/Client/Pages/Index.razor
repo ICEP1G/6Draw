@@ -4,9 +4,9 @@
 <PageTitle>Home</PageTitle>
 
 
-<section class="ctn-Home-Clock"><CounterClock/></section>
+<section class="ctn-Home-Clock"><CounterClock></CounterClock></section>
 
-<Informer/>
+<Informer>Remaining time before next draw</Informer>
 
 <section class="ctn-Home-GetYourGrid">
     <div class="home-GYG-ctn-text">
@@ -32,35 +32,12 @@
 
 
 
-<label >@remainingTime</label>
-
-
-
 @code {
 
     [Inject] public HttpClient HttpClient { get; set; }
     [Inject] public NavigationManager Navigation { get; set; }
 
     protected string PlayGrid { get; private set; } = "PlayGrid";
-
-
-    protected PeriodicTimer ohtimer = new(TimeSpan.FromSeconds(300));
-    private int remainingTime = 300;
-    private string numbers { get; set; }
-
-    public async Task GetCounterClockTimeAsync(CancellationToken stoppingToken)
-    {
-        while (await ohtimer.WaitForNextTickAsync(stoppingToken) && !stoppingToken.IsCancellationRequested)
-        {
-            await ClockCountDownAsync();
-        }
-    }
-
-    public async Task<int> ClockCountDownAsync()
-    {
-        remainingTime = remainingTime - 1;
-        return remainingTime;
-    }
 
 
 
