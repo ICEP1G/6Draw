@@ -22,7 +22,7 @@ namespace _6Draw.Data
         }
 
 
-        public int Complete()
+        public async Task<int> Complete()
         {
             return _context.SaveChanges();
         }

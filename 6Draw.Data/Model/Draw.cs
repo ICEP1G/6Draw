@@ -12,6 +12,7 @@ namespace _6Draw.Data.Model
         public Draw()
         {
             Gain = 10;
+            Date = DateTime.UtcNow;
         }
 
         [Key]

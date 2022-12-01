@@ -11,6 +11,6 @@ namespace _6Draw.Data
     {
         IPlayedGridRepository PlayedGrids { get; }
         IDrawRepository Draws { get; }
-        int Complete();
+        Task<int> Complete();
     }
 }

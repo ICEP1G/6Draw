@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace _6Draw.Web.Server.Services
 {
-    public class CounterClockService
+    public class CounterClockService : BackgroundService
     {
         public CounterClockService()
         {
@@ -17,25 +17,31 @@ namespace _6Draw.Web.Server.Services
         public int minTime { get; private set; }
         public int secTime { get; private set; }
 
-        public async Task GetCounterClockTimeAsync(CancellationToken stoppingToken)
-        {
 
+        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+        {
             while (await _timer.WaitForNextTickAsync(stoppingToken) && !stoppingToken.IsCancellationRequested)
             {
                 await ClockCountDownAsync();
             }
         }
 
+        // logic for creating a 5min timer
         public async Task<int[]> ClockCountDownAsync()
         {
-            if (secTime == 0)
+            if (secTime == 0 && minTime != 0)
             {
                 minTime = minTime - 1;
                 secTime = 59;
             }
-            else
+            else if (secTime !=0)
             {
                 secTime = secTime - 1;
+            }
+            else if(minTime == 0 && secTime == 0)
+            {
+                minTime = 5;
+                secTime = 0;
             }
             int[] timeTab = new int[] { minTime, secTime };
 

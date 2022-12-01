@@ -1,4 +1,5 @@
 using _6Draw.Data;
+using _6Draw.Web.Server.Services;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDbContext<_6DrawDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddHostedService<CounterClockService>();
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
