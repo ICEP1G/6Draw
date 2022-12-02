@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace _6Draw.Web.Server.Controllers
 {
+    [ApiController]
+    [Route("api/draw")]
     public class DrawController : ControllerBase
     {
         private readonly ILogger<PlayedGridController> _logger;
