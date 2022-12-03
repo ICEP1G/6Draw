@@ -2,39 +2,101 @@
     return window.document.title;
 }
 
+//-----------------------------------------------------------//
+// Store variables to be used to call C# methods
+//-----------------------------------------------------------//
+
 
 var PlayGridComponent
 
-// Store variable to be used to call a C# method
 window.storePlayGridComponent = (ref) => {
     if (ref) {
         PlayGridComponent = ref;
     }
 };
 
+//----------------------------//
+
+var PlayGridComponentResetGrid
+
+window.storePlayGridComponentResetGrid = (ref) => {
+    if (ref) {
+        PlayGridComponentResetGrid = ref;
+    }
+}
+
+
+//-----------------------------------------------------------//
+
+
 // Check if an input from the Grid to Play is checked or not and sendback the input state with his value
 function GetCheckBoxState(element) {
 
     var tabInfo = [];
-    /*var lol = "moulmel"*/
 
     if (element.checked == true) {
-        console.log("good")
+        console.log("checked")
         tabInfo.push(element.value, "checked")
         console.log(tabInfo)
     }
     else if (element.checked == false)
     {
-        console.log("not good")
-        tabInfo.push(element.value, "unChecked")
+        console.log("unchecked")
+        tabInfo.push(element.value, "unchecked")
         console.log(tabInfo)
     }
 
-
+    // Check if the stored method is rendered
     if (PlayGridComponent) {
         PlayGridComponent.invokeMethodAsync('AddOrRemoveNumbers', tabInfo);
     }
+}
 
+
+// Deselect all inputs from the grid and invoke a C# method to clear all numbers from the list
+function ResetTheGrid() {
+
+    var gridCheckBox = window.document.querySelectorAll("input[name=gridCheckBox]")
+
+    gridCheckBox.forEach(function (element) {
+        element.disabled = false;
+        element.checked = false;
+    })
+        
+    // Check if the stored method is rendered
+    if (PlayGridComponentResetGrid) {
+        PlayGridComponentResetGrid.invokeMethodAsync('ResetTheGrid');
+    }
+
+}
+
+
+// Disable checkbox for all NonChoosen numbers when 6 numbers are selected
+function DisableAllCheckboxExceptChoosenNumbers(choosenNumbers) {
+
+    console.log(choosenNumbers);
+
+    var gridCheckBox = window.document.querySelectorAll("input[name=gridCheckBox]")
+    console.log(gridCheckBox);
+
+    gridCheckBox.forEach(function (element) {
+        if (choosenNumbers.toString().includes(element.id)) {
+            element.disabled = false;
+        }
+        else {
+            element.disabled = true;
+        }
+    })
+}
+
+
+
+function EnableAllCheckbox() {
+    var gridCheckBox = window.document.querySelectorAll("input[name=gridCheckBox]")
+
+    gridCheckBox.forEach(function (element) {
+        element.disabled = false;
+    })
 }
 
 
@@ -46,11 +108,3 @@ function writeToConsole(number, state) {
 
 
 
-//var gridCheckBox = window.document.querySelector("input[name=gridCheckBox]");
-
-//gridCheckBox.addEventListener('change', function () {
-//    if (this.checked) {
-
-//    }
-
-//});
