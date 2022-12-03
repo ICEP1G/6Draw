@@ -11,6 +11,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "6Draw.Web.Shared", "6Draw.W
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "6Draw.Data", "6Draw.Data\6Draw.Data.csproj", "{DF95DBE7-1839-4D1E-9FD8-8762A30A3F55}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "6Draw.Services", "6Draw.Services\6Draw.Services.csproj", "{014045C7-FE81-4B61-9AA1-AD33CCDA110A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{DF95DBE7-1839-4D1E-9FD8-8762A30A3F55}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DF95DBE7-1839-4D1E-9FD8-8762A30A3F55}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DF95DBE7-1839-4D1E-9FD8-8762A30A3F55}.Release|Any CPU.Build.0 = Release|Any CPU
+		{014045C7-FE81-4B61-9AA1-AD33CCDA110A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{014045C7-FE81-4B61-9AA1-AD33CCDA110A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{014045C7-FE81-4B61-9AA1-AD33CCDA110A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{014045C7-FE81-4B61-9AA1-AD33CCDA110A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -18,6 +18,7 @@ namespace _6Draw.Web.Server.Controllers
             _unitOfWork = unitOfWork;
         }
 
+
         [HttpGet]
         public async Task<ActionResult<Draw>> GetByAccessCode(string accessCode)
         {
@@ -48,7 +49,6 @@ namespace _6Draw.Web.Server.Controllers
                 _logger.LogError($"Something went wrong when creating a Draw object : {ex}");
                 return StatusCode(500, "Internal server error");
             }
-            
         }
 
         [HttpPatch]

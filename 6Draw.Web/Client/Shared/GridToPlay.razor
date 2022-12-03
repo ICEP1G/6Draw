@@ -1,8 +1,9 @@
 ﻿
+
 <section class="ctn-GridToPlay">
     @{for (int i = 1; i <= 49; i++)
     {
-        <input type="checkbox" hidden class="frameCheckBox" id="@i"><label class="frameNumber" for="@i">@i</label>
+        <input type="checkbox" name="gridCheckBox" value="@i" hidden onclick="GetCheckBoxState(this)" class="frameCheckBox" id="@i"><label class="frameNumber" for="@i">@i</label>
     }}
 </section>
 
@@ -12,10 +13,53 @@
         <button class="btn btn-secondary">RESET</button>
      </div>
 </section>
+<div>
+    <input @bind="ohohoh" @bind:event="oninput"/>
+    <label>@ohohoh</label>
+
+</div>
+
 
 
 @code {
     [Inject] public NavigationManager Navigation { get; set; }
+    [Inject] public IJSRuntime JsRuntime { get; set; }
 
     protected string GridPlayed { get; private set; } = "GridPlayed";
+    protected List<int> ChoosenNumbers { get; private set; }
+
+
+    public string ohohoh { get; set; }
+
+
+    [JSInvokable]
+    public async Task AddOrRemoveNumbers(string[] responseTab)
+    {
+        int value = int.Parse(responseTab[0]);
+        string checkBoxState = responseTab[1];
+
+        await JsRuntime.InvokeVoidAsync("writeToConsole", value, checkBoxState);
+        await InvokeAsync(StateHasChanged);
+
+        if (checkBoxState == "checked")
+        {
+            ChoosenNumbers.Add(value);
+        }
+        else if (checkBoxState == "unchecked")
+        {
+            ChoosenNumbers.Remove(value); // a terminer
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var thisRef = DotNetObjectReference.Create(this);
+            await JsRuntime.InvokeVoidAsync("storePlayGridComponent", thisRef);
+        }
+
+        await base.OnAfterRenderAsync(firstRender);
+    }
+
 }
