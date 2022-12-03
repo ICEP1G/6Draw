@@ -80,7 +80,7 @@ function DisableAllCheckboxExceptChoosenNumbers(choosenNumbers) {
     console.log(gridCheckBox);
 
     gridCheckBox.forEach(function (element) {
-        if (choosenNumbers.toString().includes(element.id)) {
+        if (choosenNumbers.includes(parseInt(element.id))) {
             element.disabled = false;
         }
         else {
@@ -90,7 +90,7 @@ function DisableAllCheckboxExceptChoosenNumbers(choosenNumbers) {
 }
 
 
-
+// Enable all checkbox when deselecting one choosen number
 function EnableAllCheckbox() {
     var gridCheckBox = window.document.querySelectorAll("input[name=gridCheckBox]")
 

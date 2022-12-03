@@ -44,6 +44,11 @@
 
         if (checkBoxState == "checked")
         {
+            if (ChoosenNumbers.Count == 6)
+            {
+                await JsRuntime.InvokeVoidAsync("DisableAllCheckboxExceptChoosenNumbers", ChoosenNumbers.ToArray());
+            }
+
             if (ChoosenNumbers.Count <= 5)
             {
                 ChoosenNumbers.Add(value);
@@ -52,10 +57,7 @@
                     await JsRuntime.InvokeVoidAsync("DisableAllCheckboxExceptChoosenNumbers", ChoosenNumbers.ToArray());
                 }
             }
-            else
-            {
-                ChoosenNumbers.Add(88);
-            }
+
         }
         else if (checkBoxState == "unchecked")
         {
