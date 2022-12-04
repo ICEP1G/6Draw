@@ -2,10 +2,15 @@
     return window.document.title;
 }
 
-//-----------------------------------------------------------//
-// Store variables to be used to call C# methods
-//-----------------------------------------------------------//
 
+
+//-----------------------------------------------------------------------//
+//------------------------Component [GridToPlay]-------------------------//
+//-----------------------------------------------------------------------//
+
+
+
+//------Store variables to be used to call C# methods------//
 
 var PlayGridComponent
 
@@ -15,7 +20,7 @@ window.storePlayGridComponent = (ref) => {
     }
 };
 
-//----------------------------//
+//--------------------//
 
 var PlayGridComponentResetGrid
 
@@ -25,8 +30,7 @@ window.storePlayGridComponentResetGrid = (ref) => {
     }
 }
 
-
-//-----------------------------------------------------------//
+//---------------------------------------------------------//
 
 
 // Check if an input from the Grid to Play is checked or not and sendback the input state with his value
@@ -75,7 +79,7 @@ function ResetTheGrid() {
 function DisableAllCheckboxExceptChoosenNumbers(choosenNumbers) {
 
     console.log(choosenNumbers);
-
+    var playButton = window.document.getElementById("playButton")
     var gridCheckBox = window.document.querySelectorAll("input[name=gridCheckBox]")
     console.log(gridCheckBox);
 
@@ -86,18 +90,25 @@ function DisableAllCheckboxExceptChoosenNumbers(choosenNumbers) {
         else {
             element.disabled = true;
         }
+        playButton.disabled = false;
     })
 }
 
 
 // Enable all checkbox when deselecting one choosen number
 function EnableAllCheckbox() {
+    var playButton = window.document.getElementById("playButton")
     var gridCheckBox = window.document.querySelectorAll("input[name=gridCheckBox]")
 
     gridCheckBox.forEach(function (element) {
         element.disabled = false;
     })
+    playButton.disabled = true;
 }
+
+
+
+
 
 
 // Test function

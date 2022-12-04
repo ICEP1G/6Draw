@@ -9,7 +9,7 @@
 
 <section class="ctn-PlayReset">
     <div class="ctn-PlayReset-ctn">
-        <button class="btn btn-primary" @onclick="() => Navigation.NavigateTo(GridPlayed)">PLAY</button>
+        <button class="btn btn-primary" id="playButton" disabled @onclick="ValidateAndNavigate">PLAY</button>
         <button class="btn btn-secondary" onclick="ResetTheGrid()">RESET</button>
      </div>
 </section>
@@ -27,11 +27,21 @@
 @code {
     [Inject] public NavigationManager Navigation { get; set; }
     [Inject] public IJSRuntime JsRuntime { get; set; }
+    [Inject] public HttpClient HttpClient { get; set; }
 
-    protected string GridPlayed { get; private set; } = "GridPlayed";
     protected List<int> ChoosenNumbers { get; private set; } = new List<int>();
-    public string ohohoh { get; set; }
 
+
+    public async Task ValidateAndNavigate()
+    {
+        //if (ChoosenNumbers.Count == 6)
+        //{
+        //    string choosenNumbers = string.Join<int>(",", ChoosenNumbers);
+
+        //    await HttpClient.PostAsync("playedgrid",);
+        //}
+         Navigation.NavigateTo("GridPlayed");
+    }
 
 
     [JSInvokable]
@@ -40,28 +50,21 @@
         int value = int.Parse(responseTab[0]);
         string checkBoxState = responseTab[1];
 
-        await JsRuntime.InvokeVoidAsync("writeToConsole", value, checkBoxState);
-
+        // Verify checkbox state to ensure that only 6 numbers can be selected
         if (checkBoxState == "checked")
         {
-            if (ChoosenNumbers.Count == 6)
-            {
-                await JsRuntime.InvokeVoidAsync("DisableAllCheckboxExceptChoosenNumbers", ChoosenNumbers.ToArray());
-            }
-
             if (ChoosenNumbers.Count <= 5)
             {
                 ChoosenNumbers.Add(value);
                 if (ChoosenNumbers.Count == 6)
                 {
                     await JsRuntime.InvokeVoidAsync("DisableAllCheckboxExceptChoosenNumbers", ChoosenNumbers.ToArray());
+
                 }
             }
-
         }
         else if (checkBoxState == "unchecked")
         {
-
             ChoosenNumbers.Remove(value);
             await JsRuntime.InvokeVoidAsync("EnableAllCheckbox");
         }
@@ -78,11 +81,11 @@
     }
 
 
-
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
+            // Adding references to JavaScript function to be called on this page with C# code
             var thisRef = DotNetObjectReference.Create(this);
             await JsRuntime.InvokeVoidAsync("storePlayGridComponent", thisRef);
             await JsRuntime.InvokeVoidAsync("storePlayGridComponentResetGrid", thisRef);
