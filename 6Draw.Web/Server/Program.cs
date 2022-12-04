@@ -11,6 +11,7 @@ builder.Services.AddDbContext<_6DrawDbContext>(options => options.UseSqlServer(b
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddHostedService<CounterClockService>();
 builder.Services.AddHttpClient<IGridPlayedService, HttpGridPlayedService>();
+builder.Services.AddHttpClient<IDrawService, HttpDrawService>();
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();

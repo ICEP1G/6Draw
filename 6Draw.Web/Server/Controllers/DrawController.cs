@@ -20,9 +20,40 @@ namespace _6Draw.Web.Server.Controllers
 
 
         [HttpGet]
+        public async Task<ActionResult<Draw>> GetById(int id)
+        {
+            var draw = _unitOfWork.Draws.Get(id);
+
+            if (draw == null)
+            {
+                return BadRequest("AccessCode doesn't exist");
+            }
+            else
+            {
+                return draw;
+            }
+        }
+
+        [HttpGet("GetByAccessCode/{accessCode}")]
         public async Task<ActionResult<Draw>> GetByAccessCode(string accessCode)
         {
             var draw = _unitOfWork.Draws.FindBy(d => d.PlayerGrids.Any(p => p.AccessCode == accessCode));
+
+            if (draw == null)
+            {
+                return BadRequest("AccessCode doesn't exist");
+            }
+            else
+            {
+                return draw;
+            }
+        }
+
+
+        [HttpGet("GetLastDraw")]
+        public async Task<ActionResult<Draw>> GetLastDraw()
+        {
+            var draw = _unitOfWork.Draws.GetLastDraw();
 
             if (draw == null)
             {

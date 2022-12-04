@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -28,5 +29,27 @@ namespace _6Draw.Services
             }
             return new PlayedGrid[0] ;
         }
+
+
+        public async Task CreatePlayedGrid(string numbersPlayed)
+        {
+            var response = await _httpClient.GetAsync("GetLastDraw");
+            Draw draw = new Draw();
+
+            if (response.IsSuccessStatusCode)
+            {
+                var jsonDataGet = await response.Content.ReadAsStringAsync();
+                draw = JsonSerializer.Deserialize<Draw>(jsonDataGet);
+
+                PlayedGrid playedGrid = new PlayedGrid(numbersPlayed)
+                {
+                    Draw = draw
+                };
+
+                var jsonDataPost = JsonSerializer.Serialize(playedGrid);
+                await _httpClient.PostAsJsonAsync("CreatePlayedGrid", jsonDataPost);
+            }  
+        }
+
     }
 }

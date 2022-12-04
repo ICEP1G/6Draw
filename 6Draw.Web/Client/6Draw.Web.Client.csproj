@@ -29,6 +29,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\6Draw.Data\6Draw.Data.csproj" />
+    <ProjectReference Include="..\..\6Draw.Services\6Draw.Services.csproj" />
     <ProjectReference Include="..\Shared\6Draw.Web.Shared.csproj" />
   </ItemGroup>
 

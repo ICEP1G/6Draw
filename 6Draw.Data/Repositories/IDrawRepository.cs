@@ -9,5 +9,6 @@ namespace _6Draw.Data.Repositories
 {
     public interface IDrawRepository : IRepository<Draw>
     {
+        Draw GetLastDraw();
     }
 }

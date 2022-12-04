@@ -1,5 +1,6 @@
 ﻿using _6Draw.Data;
 using _6Draw.Data.Model;
+using _6Draw.Services;
 using _6Draw.Web.Shared;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,15 +8,23 @@ namespace _6Draw.Web.Server.Services
 {
     public class CounterClockService : BackgroundService
     {
-        public CounterClockService()
+        private readonly IServiceScopeFactory _serviceScopeFactory;
+        private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(1));
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IDrawService _drawService;
+        public int minTime { get; private set; }
+        public int secTime { get; private set; }
+
+        public CounterClockService(IServiceScopeFactory serviceScopeFactory)
         {
+            IServiceScope scope = serviceScopeFactory.CreateScope();
+            _unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+            _drawService = scope.ServiceProvider.GetRequiredService<IDrawService>();
+
             minTime = 5;
             secTime = 0;
         }
 
-        private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(1));
-        public int minTime { get; private set; }
-        public int secTime { get; private set; }
 
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -33,6 +42,9 @@ namespace _6Draw.Web.Server.Services
             {
                 minTime = minTime - 1;
                 secTime = 59;
+                Draw newDraw = new Draw();
+                _unitOfWork.Draws.Add(newDraw);
+                await _unitOfWork.Complete();
             }
             else if (secTime !=0)
             {

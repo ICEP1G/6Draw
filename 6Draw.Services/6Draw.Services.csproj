@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\6Draw.Data\6Draw.Data.csproj" />
+    <ProjectReference Include="..\6Draw.Web\Shared\6Draw.Web.Shared.csproj" />
   </ItemGroup>
 
 </Project>

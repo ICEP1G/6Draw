@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CSharpVitamins;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -9,10 +10,10 @@ namespace _6Draw.Data.Model
 {
     public class PlayedGrid : Grid
     {
-        public PlayedGrid(string numbers, string accessCode)
+        public PlayedGrid(string numbers)
         {
             Numbers = numbers;
-            AccessCode = accessCode;
+            AccessCode = GenerateShortGUID();
         }
 
         [Key]
@@ -23,5 +24,13 @@ namespace _6Draw.Data.Model
         public string AccessCode { get; set; }
         public int DrawId { get; set; }
         public Draw Draw { get; set; }
+
+        protected string GenerateShortGUID()
+        {
+            Guid guid = Guid.NewGuid();
+            ShortGuid shortGuid = guid;
+
+            return shortGuid.ToString();
+        }
     }
 }

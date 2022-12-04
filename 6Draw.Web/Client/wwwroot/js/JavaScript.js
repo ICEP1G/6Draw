@@ -61,11 +61,13 @@ function GetCheckBoxState(element) {
 function ResetTheGrid() {
 
     var gridCheckBox = window.document.querySelectorAll("input[name=gridCheckBox]")
+    var playButton = window.document.getElementById("playButton")
 
     gridCheckBox.forEach(function (element) {
         element.disabled = false;
         element.checked = false;
     })
+    playButton.disabled = true;
         
     // Check if the stored method is rendered
     if (PlayGridComponentResetGrid) {

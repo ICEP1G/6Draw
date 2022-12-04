@@ -1,4 +1,6 @@
-﻿
+﻿@using System.Text.Json;
+@using _6Draw.Services;
+
 
 <section class="ctn-GridToPlay">
     @{for (int i = 1; i <= 49; i++)
@@ -19,6 +21,7 @@
         {
             <label>@item</label>
         }
+        <label>choosen numbers : @choosenNumbers</label>
     }
 </div>
 
@@ -28,19 +31,21 @@
     [Inject] public NavigationManager Navigation { get; set; }
     [Inject] public IJSRuntime JsRuntime { get; set; }
     [Inject] public HttpClient HttpClient { get; set; }
+    [Inject] public IGridPlayedService GridPlayService { get; set; }
 
     protected List<int> ChoosenNumbers { get; private set; } = new List<int>();
 
+    protected string choosenNumbers { get; set; }
 
     public async Task ValidateAndNavigate()
     {
-        //if (ChoosenNumbers.Count == 6)
-        //{
-        //    string choosenNumbers = string.Join<int>(",", ChoosenNumbers);
-
-        //    await HttpClient.PostAsync("playedgrid",);
-        //}
-         Navigation.NavigateTo("GridPlayed");
+        if (ChoosenNumbers.Count == 6)
+        {
+            choosenNumbers = string.Join<int>(",", ChoosenNumbers);
+            await InvokeAsync(StateHasChanged);
+            await GridPlayService.CreatePlayedGrid(choosenNumbers);
+        }
+        //Navigation.NavigateTo("GridPlayed");
     }
 
 

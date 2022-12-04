@@ -14,9 +14,18 @@ namespace _6Draw.Data.Repositories
 
         }
 
+
+        public Draw GetLastDraw()
+        {
+            return Context.Set<Draw>().OrderByDescending(d => d.Id).FirstOrDefault();
+        }
+
+
         public _6DrawDbContext _6DrawContext
         {
             get { return Context as _6DrawDbContext; }
         }
+
+        
     }
 }
