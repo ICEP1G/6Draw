@@ -1,4 +1,6 @@
 ﻿using _6Draw.Data.Model;
+using _6Draw.Web.Shared;
+using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,28 +29,32 @@ namespace _6Draw.Services
                 var jsonData = await response.Content.ReadAsStringAsync();
                 return JsonSerializer.Deserialize<PlayedGrid[]>(jsonData);
             }
-            return new PlayedGrid[0] ;
+            return new PlayedGrid[0];
         }
-
 
         public async Task CreatePlayedGrid(string numbersPlayed)
         {
-            var response = await _httpClient.GetAsync("GetLastDraw");
-            Draw draw = new Draw();
+            
+            DrawDTO[]? drawDTO = await _httpClient.GetFromJsonAsync<DrawDTO[]>("api/draw/GetLastDraw");
 
-            if (response.IsSuccessStatusCode)
-            {
-                var jsonDataGet = await response.Content.ReadAsStringAsync();
-                draw = JsonSerializer.Deserialize<Draw>(jsonDataGet);
+            //if (drawDTO != null)
+            //{
+            //    PlayedGridDTO playedGridDTO = new()
+            //    {
+            //        Numbers = numbersPlayed,
+            //        DrawId = drawDTO.
+            //    };
 
-                PlayedGrid playedGrid = new PlayedGrid(numbersPlayed)
-                {
-                    Draw = draw
-                };
+            //    var response = await _httpClient.PostAsJsonAsync("api/playedgrid", playedGridDTO);
+            //    if (response.IsSuccessStatusCode)
+            //    {
+            //        var jsonData = await response.Content.ReadAsStringAsync();
+                   
+            //    }
 
-                var jsonDataPost = JsonSerializer.Serialize(playedGrid);
-                await _httpClient.PostAsJsonAsync("CreatePlayedGrid", jsonDataPost);
-            }  
+            //    //var jsonDataPost = JsonSerializer.Serialize(playedGrid);
+            //    //await _httpClient.PostAsJsonAsync("CreatePlayedGrid", jsonDataPost);
+            //}
         }
 
     }

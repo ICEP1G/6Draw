@@ -51,17 +51,23 @@ namespace _6Draw.Web.Server.Controllers
 
 
         [HttpGet("GetLastDraw")]
-        public async Task<ActionResult<Draw>> GetLastDraw()
+        public async Task<ActionResult<DrawDTO>> GetLastDraw()
         {
             var draw = _unitOfWork.Draws.GetLastDraw();
-
             if (draw == null)
             {
                 return BadRequest("AccessCode doesn't exist");
             }
             else
             {
-                return draw;
+                DrawDTO drawDTO = new DrawDTO()
+                {
+                    Id = draw.Id,
+                    Date = draw.Date,
+                    Gain = draw.Gain,
+                    Numbers = draw.Numbers,
+                };
+                return drawDTO;
             }
         }
 

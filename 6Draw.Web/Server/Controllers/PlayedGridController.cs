@@ -28,24 +28,30 @@ namespace _6Draw.Web.Server.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<PlayedGrid>> CreatePlayedGrid(PlayedGrid playedGrid)
+        public async Task<ActionResult> CreatePlayedGrid(PlayedGridDTO playedGridDTO)
         {
             try
             {
-                if (playedGrid == null)
+                if (playedGridDTO == null)
                 {
                     return BadRequest("Owner object is null");
                 }
-
-                if (!ModelState.IsValid)
+                else if (!ModelState.IsValid)
                 {
                     return BadRequest("Invalid model object");
                 }
+                else
+                {
+                    PlayedGrid playedGrid = new(playedGridDTO.Numbers)
+                    {
+                        DrawId = playedGridDTO.DrawId,
+                        Draw = _unitOfWork.Draws.Get(playedGridDTO.DrawId),
+                    };
+                    _unitOfWork.PlayedGrids.Add(playedGrid);
+                    await _unitOfWork.Complete();
 
-                _unitOfWork.PlayedGrids.Add(playedGrid);
-                await _unitOfWork.Complete();
-
-                return Ok(playedGrid);
+                    return Ok();
+                }
             }
             catch (Exception ex)
             {

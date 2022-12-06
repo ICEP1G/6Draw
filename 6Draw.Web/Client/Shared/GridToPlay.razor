@@ -1,5 +1,7 @@
 ﻿@using System.Text.Json;
+@using Newtonsoft.Json;
 @using _6Draw.Services;
+@using _6Draw.Web.Shared;
 
 
 <section class="ctn-GridToPlay">
@@ -21,7 +23,7 @@
         {
             <label>@item</label>
         }
-        <label>choosen numbers : @choosenNumbers</label>
+        <label>choosen numbers : @choosenNumbers @miaouw</label>
     }
 </div>
 
@@ -34,6 +36,7 @@
     [Inject] public IGridPlayedService GridPlayService { get; set; }
 
     protected List<int> ChoosenNumbers { get; private set; } = new List<int>();
+    public DrawDTO? miaouw { get; set; }
 
     protected string choosenNumbers { get; set; }
 
@@ -42,8 +45,12 @@
         if (ChoosenNumbers.Count == 6)
         {
             choosenNumbers = string.Join<int>(",", ChoosenNumbers);
+            var ohoh = await HttpClient.GetAsync("api/Draw/GetLastDraw");
+            //string miaouw = await JsonConvert.DeserializeObject<DrawDTO>(ohoh.Content.ReadAsStringAsync());
+            string miouw = await ohoh.Content.ReadAsStringAsync();
+            miaouw = JsonConvert.DeserializeObject<DrawDTO>(miouw);
+            //await GridPlayService.CreatePlayedGrid(choosenNumbers);
             await InvokeAsync(StateHasChanged);
-            await GridPlayService.CreatePlayedGrid(choosenNumbers);
         }
         //Navigation.NavigateTo("GridPlayed");
     }
@@ -64,7 +71,6 @@
                 if (ChoosenNumbers.Count == 6)
                 {
                     await JsRuntime.InvokeVoidAsync("DisableAllCheckboxExceptChoosenNumbers", ChoosenNumbers.ToArray());
-
                 }
             }
         }
@@ -78,12 +84,14 @@
     }
 
 
+
     [JSInvokable]
     public async Task ResetTheGrid()
     {
         ChoosenNumbers.Clear();
         await InvokeAsync(StateHasChanged);
     }
+
 
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

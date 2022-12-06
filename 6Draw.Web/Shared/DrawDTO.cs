@@ -15,6 +15,5 @@ namespace _6Draw.Web.Shared
         public string? Numbers { get; set; }
         public int Gain { get; set; }
         public DateTime Date { get; set; }
-        public List<PlayedGridDTO>? PlayerGrids { get; set; }
     }
 }

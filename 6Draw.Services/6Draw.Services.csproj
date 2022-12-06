@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\6Draw.Data\6Draw.Data.csproj" />
     <ProjectReference Include="..\6Draw.Web\Shared\6Draw.Web.Shared.csproj" />
   </ItemGroup>

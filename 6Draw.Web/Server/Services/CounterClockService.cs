@@ -8,7 +8,6 @@ namespace _6Draw.Web.Server.Services
 {
     public class CounterClockService : BackgroundService
     {
-        private readonly IServiceScopeFactory _serviceScopeFactory;
         private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(1));
         private readonly IUnitOfWork _unitOfWork;
         private readonly IDrawService _drawService;
