@@ -45,10 +45,7 @@
         if (ChoosenNumbers.Count == 6)
         {
             choosenNumbers = string.Join<int>(",", ChoosenNumbers);
-            var ohoh = await HttpClient.GetAsync("api/Draw/GetLastDraw");
-            //string miaouw = await JsonConvert.DeserializeObject<DrawDTO>(ohoh.Content.ReadAsStringAsync());
-            string miouw = await ohoh.Content.ReadAsStringAsync();
-            miaouw = JsonConvert.DeserializeObject<DrawDTO>(miouw);
+            miaouw = await HttpClient.GetFromJsonAsync<DrawDTO>("api/Draw/GetLastDraw");
             //await GridPlayService.CreatePlayedGrid(choosenNumbers);
             await InvokeAsync(StateHasChanged);
         }
