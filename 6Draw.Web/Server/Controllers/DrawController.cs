@@ -1,5 +1,6 @@
 ﻿using _6Draw.Data;
 using _6Draw.Data.Model;
+using _6Draw.Services;
 using _6Draw.Web.Shared;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,98 +12,76 @@ namespace _6Draw.Web.Server.Controllers
     {
         private readonly ILogger<PlayedGridController> _logger;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IDrawService _drawService;
 
-        public DrawController(ILogger<PlayedGridController> logger, IUnitOfWork unitOfWork)
+        public DrawController(ILogger<PlayedGridController> logger, IUnitOfWork unitOfWork, IDrawService drawService)
         {
             _logger = logger;
             _unitOfWork = unitOfWork;
+            _drawService = drawService;
         }
 
 
-        [HttpGet]
-        public async Task<ActionResult<Draw>> GetById(int id)
+        [HttpGet("GetById/{id}")]
+        public async Task<ActionResult<DrawDTO>> GetById(int id)
         {
-            var draw = _unitOfWork.Draws.Get(id);
+            var drawDTO = _drawService.GetDraw(id);
 
-            if (draw == null)
+            if (drawDTO == null)
             {
-                return BadRequest("AccessCode doesn't exist");
+                return BadRequest("This Draw doesn't exist");
             }
             else
             {
-                return draw;
+                return await drawDTO;
             }
         }
 
         [HttpGet("GetByAccessCode/{accessCode}")]
-        public async Task<ActionResult<Draw>> GetByAccessCode(string accessCode)
+        public async Task<ActionResult<DrawDTO>> GetByAccessCode(string accessCode)
         {
-            var draw = _unitOfWork.Draws.FindBy(d => d.PlayerGrids.Any(p => p.AccessCode == accessCode));
+            var drawDTO = _drawService.GetDrawByAccessCode(accessCode);
 
-            if (draw == null)
+            if (drawDTO == null)
             {
                 return BadRequest("AccessCode doesn't exist");
             }
             else
             {
-                return draw;
+                return await drawDTO;
             }
         }
 
 
         [HttpGet("GetLastDraw")]
-        public async Task<ActionResult<DrawDTO>> GetLastDraw()
+        public async Task<ActionResult<DrawDTO>> GetLastDraw(CancellationToken token)
         {
-            var draw = _unitOfWork.Draws.GetLastDraw();
-            if (draw == null)
+            var drawDTO = _drawService.GetTheLastDraw();
+
+            if (drawDTO == null)
             {
-                return BadRequest("AccessCode doesn't exist");
+                return BadRequest("The last Draw doesn't exist");
             }
             else
             {
-                DrawDTO drawDTO = new DrawDTO()
-                {
-                    Id = draw.Id,
-                    Date = draw.Date,
-                    Gain = draw.Gain,
-                    Numbers = draw.Numbers,
-                };
-                return drawDTO;
+                return await drawDTO;
             }
         }
 
-        [HttpPost]
-        public async Task<ActionResult<Draw>> CreateDraw(Draw draw)
-        {
-            try
-            {
-                _unitOfWork.Draws.Add(draw);
-                await _unitOfWork.Complete();
+        //[HttpPost]
+        //public async Task<ActionResult<bool>> CreateDraw(DrawDTO drawDTO)
+        //{
+        //    try
+        //    {
+        //        _drawService
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        _logger.LogError($"Something went wrong when creating a Draw object : {ex}");
+        //        return StatusCode(500, "Internal server error");
+        //    }
+        //}
 
-                return Ok(draw);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Something went wrong when creating a Draw object : {ex}");
-                return StatusCode(500, "Internal server error");
-            }
-        }
-
-        [HttpPatch]
-        public async Task<ActionResult<Draw>> UpdateDraw(Draw draw)
-        {
-            try
-            {
-                await _unitOfWork.Complete();
-
-                return Ok(draw);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError($"Something went wrong when updating a Draw object : {ex}");
-                return StatusCode(500, "Internal server error");
-            }
-        }
 
     }
 }

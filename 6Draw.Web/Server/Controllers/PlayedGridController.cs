@@ -1,5 +1,6 @@
 using _6Draw.Data;
 using _6Draw.Data.Model;
+using _6Draw.Services;
 using _6Draw.Web.Shared;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,53 +11,43 @@ namespace _6Draw.Web.Server.Controllers
     public class PlayedGridController : ControllerBase
     {
         private readonly ILogger<PlayedGridController> _logger;
-        private readonly IUnitOfWork _unitOfWork;
+        private readonly IGridPlayedService _gridPlayedService;
 
-        public PlayedGridController(ILogger<PlayedGridController> logger, IUnitOfWork unitOfWork)
+        public PlayedGridController(ILogger<PlayedGridController> logger, IGridPlayedService gridPlayedService)
         {
             _logger = logger;
-            _unitOfWork = unitOfWork;
+            _gridPlayedService= gridPlayedService;
         }
 
 
-        [HttpGet]
-        public async Task<PlayedGrid> GetByAccessCode(string accessCode)
+        [HttpGet("GetByAccessCode/{accessCode}")]
+        public async Task<ActionResult<PlayedGridDTO>> GetByAccessCode(string accessCode)
         {
-            var playedGrid = _unitOfWork.PlayedGrids.FindBy(p => p.AccessCode == accessCode);
+            var playedGridDTO = _gridPlayedService.GetPlayedGridByAccessCode(accessCode);
 
-            return playedGrid;
+            if (playedGridDTO is null)
+            {
+                return BadRequest("Impossible to retrieve a Grid Played");
+            }
+            else
+            {
+                return await playedGridDTO;
+            }
         }
 
         [HttpPost]
-        public async Task<ActionResult> CreatePlayedGrid(PlayedGridDTO playedGridDTO)
+        public async Task<ActionResult<string>> Create(string numbersPlayed)
         {
-            try
-            {
-                if (playedGridDTO == null)
-                {
-                    return BadRequest("Owner object is null");
-                }
-                else if (!ModelState.IsValid)
-                {
-                    return BadRequest("Invalid model object");
-                }
-                else
-                {
-                    PlayedGrid playedGrid = new(playedGridDTO.Numbers)
-                    {
-                        DrawId = playedGridDTO.DrawId,
-                        Draw = _unitOfWork.Draws.Get(playedGridDTO.DrawId),
-                    };
-                    _unitOfWork.PlayedGrids.Add(playedGrid);
-                    await _unitOfWork.Complete();
+            var accessCode = await _gridPlayedService.CreatePlayedGrid(numbersPlayed);
 
-                    return Ok();
-                }
-            }
-            catch (Exception ex)
+            if (accessCode is null)
             {
-                _logger.LogError($"Something went wrong when creating a PlayedGrid object {ex}");
-                return StatusCode(500, "Internal server error");
+                return "moulmoulmelmel";
+                return BadRequest("Impossible to participate");
+            }
+            else
+            {
+                return accessCode;
             }
             
         }

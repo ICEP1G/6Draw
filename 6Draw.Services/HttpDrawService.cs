@@ -1,4 +1,5 @@
-﻿using _6Draw.Data.Model;
+﻿using _6Draw.Data;
+using _6Draw.Data.Model;
 using _6Draw.Web.Shared;
 using System;
 using System.Collections.Generic;
@@ -14,44 +15,79 @@ namespace _6Draw.Services
     public class HttpDrawService : IDrawService
     {
         private readonly HttpClient _httpClient;
-        public HttpDrawService(HttpClient httpClient)
+        private readonly IUnitOfWork _unitOfWork;
+        public HttpDrawService(HttpClient httpClient, IUnitOfWork unitOfWork)
         {
             _httpClient = httpClient;
+            _unitOfWork = unitOfWork;
         }
 
 
-        public async Task<Draw[]> GetDraw(int id)
+        public async Task<DrawDTO> GetDraw(int id)
         {
-            var response = await _httpClient.GetAsync("GetById");
+            var draw = _unitOfWork.Draws.Get(id);
 
-            if (response.IsSuccessStatusCode)
+            if (draw != null)
             {
-                var jsonData = await response.Content.ReadAsStringAsync();
-                return JsonSerializer.Deserialize<Draw[]>(jsonData);
+                DrawDTO drawDTO = new()
+                {
+                    Id= draw.Id,
+                    Date= draw.Date,
+                    Gain= draw.Gain,
+                    Numbers= draw.Numbers,
+                };
+                return drawDTO;
             }
-            return new Draw[0];
+            return default;
         }
 
 
-        public async Task<Draw[]> GetDrawByAccessCode(string accessCode)
+        public async Task<DrawDTO> GetDrawByAccessCode(string accessCode)
         {
-            var response = await _httpClient.GetAsync("GetByAccessCode");
+            var playedGird = _unitOfWork.PlayedGrids.FindBy(p => p.AccessCode == accessCode);
+            var draw = _unitOfWork.Draws.FindBy(d => d.Id == playedGird.DrawId);
 
-            if (response.IsSuccessStatusCode)
+            if (draw != null)
             {
-                var jsonData = await response.Content.ReadAsStringAsync();
-                return JsonSerializer.Deserialize<Draw[]>(jsonData);
+                DrawDTO drawDTO = new()
+                {
+                    Id = draw.Id,
+                    Date = draw.Date,
+                    Gain = draw.Gain,
+                    Numbers = draw.Numbers,
+                };
+                return drawDTO;
             }
-            return new Draw[0];
+            return default;
         }
 
 
-        public async Task CreateDraw()
+        public async Task<DrawDTO> GetTheLastDraw()
         {
-            Draw draw = new();
-            var jsonData = JsonSerializer.Serialize(draw);
-            await _httpClient.PostAsJsonAsync("CreateDraw", draw);
+            var draw = _unitOfWork.Draws.GetLastDraw();
 
+            if (draw != null)
+            {
+                DrawDTO drawDTO = new()
+                {
+                    Id = draw.Id,
+                    Date = draw.Date,
+                    Gain = draw.Gain,
+                    Numbers = draw.Numbers,
+                };
+                return drawDTO;
+            }
+            return default;
         }
+
+
+
+        //public async Task<bool> CreateDraw(DrawDTO drawDTO)
+        //{
+        //    Draw draw = new();
+        //    var jsonData = JsonSerializer.Serialize(draw);
+        //    await _httpClient.PostAsJsonAsync("CreateDraw", draw);
+
+        //}
     }
 }

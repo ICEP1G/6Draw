@@ -1,4 +1,5 @@
-﻿using _6Draw.Data.Model;
+﻿using _6Draw.Data;
+using _6Draw.Data.Model;
 using _6Draw.Web.Shared;
 using Microsoft.IdentityModel.Tokens;
 using System;
@@ -14,47 +15,41 @@ namespace _6Draw.Services
     public class HttpGridPlayedService : IGridPlayedService
     {
         private readonly HttpClient _httpClient;
-        public HttpGridPlayedService(HttpClient httpClient)
+        private readonly IUnitOfWork _unitOfWork;
+
+        public HttpGridPlayedService(HttpClient httpClient, IUnitOfWork unitOfWork)
         {
             _httpClient = httpClient;
+            _unitOfWork = unitOfWork;
         }
 
 
-        public async Task<PlayedGrid[]> GetPlayedGrid(string accessCode)
+        public async Task<PlayedGridDTO> GetPlayedGridByAccessCode(string accessCode)
         {
-            var response = await _httpClient.GetAsync("PlayedGrid");
+            var playedGrid = _unitOfWork.PlayedGrids.FindBy(p => p.AccessCode == accessCode);
 
-            if (response.IsSuccessStatusCode)
+            PlayedGridDTO playedGridDTO = new()
             {
-                var jsonData = await response.Content.ReadAsStringAsync();
-                return JsonSerializer.Deserialize<PlayedGrid[]>(jsonData);
-            }
-            return new PlayedGrid[0];
+                Id= playedGrid.Id,
+                AccessCode= accessCode,
+                Numbers = playedGrid.Numbers,
+            };
+
+            return playedGridDTO;
         }
 
-        public async Task CreatePlayedGrid(string numbersPlayed)
+        public async Task<string> CreatePlayedGrid(string numbersPlayed)
         {
-            
-            DrawDTO[]? drawDTO = await _httpClient.GetFromJsonAsync<DrawDTO[]>("api/draw/GetLastDraw");
+            Draw draw = _unitOfWork.Draws.GetLastDraw();
 
-            //if (drawDTO != null)
-            //{
-            //    PlayedGridDTO playedGridDTO = new()
-            //    {
-            //        Numbers = numbersPlayed,
-            //        DrawId = drawDTO.
-            //    };
+            PlayedGrid playedGrid = new(numbersPlayed)
+            {
+                DrawId = draw.Id,
+            };
+            _unitOfWork.PlayedGrids.Add(playedGrid);
+            await _unitOfWork.Complete();
 
-            //    var response = await _httpClient.PostAsJsonAsync("api/playedgrid", playedGridDTO);
-            //    if (response.IsSuccessStatusCode)
-            //    {
-            //        var jsonData = await response.Content.ReadAsStringAsync();
-                   
-            //    }
-
-            //    //var jsonDataPost = JsonSerializer.Serialize(playedGrid);
-            //    //await _httpClient.PostAsJsonAsync("CreatePlayedGrid", jsonDataPost);
-            //}
+            return playedGrid.AccessCode;
         }
 
     }

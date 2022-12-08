@@ -33,7 +33,6 @@
     [Inject] public NavigationManager Navigation { get; set; }
     [Inject] public IJSRuntime JsRuntime { get; set; }
     [Inject] public HttpClient HttpClient { get; set; }
-    [Inject] public IGridPlayedService GridPlayService { get; set; }
 
     protected List<int> ChoosenNumbers { get; private set; } = new List<int>();
     public DrawDTO? miaouw { get; set; }
@@ -45,7 +44,17 @@
         if (ChoosenNumbers.Count == 6)
         {
             choosenNumbers = string.Join<int>(",", ChoosenNumbers);
-            miaouw = await HttpClient.GetFromJsonAsync<DrawDTO>("api/Draw/GetLastDraw");
+            Console.WriteLine(choosenNumbers);
+            var accessCode = await HttpClient.PostAsJsonAsync("api/playedgrid", choosenNumbers);
+            if (accessCode is null)
+            {
+                await InvokeAsync(StateHasChanged);
+            }
+            else
+            {
+                Navigation.NavigateTo("GridPlayed");
+            }
+            miaouw = await HttpClient.GetFromJsonAsync<DrawDTO>("api/draw/GetLastDraw");
             //await GridPlayService.CreatePlayedGrid(choosenNumbers);
             await InvokeAsync(StateHasChanged);
         }
