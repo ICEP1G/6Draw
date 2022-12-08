@@ -39,14 +39,22 @@
 
     protected string choosenNumbers { get; set; }
 
+
     public async Task ValidateAndNavigate()
     {
         if (ChoosenNumbers.Count == 6)
         {
             choosenNumbers = string.Join<int>(",", ChoosenNumbers);
             Console.WriteLine(choosenNumbers);
-            var accessCode = await HttpClient.PostAsJsonAsync("api/playedgrid", choosenNumbers);
-            if (accessCode is null)
+
+            PlayedGridDTO playedGridDTO = new()
+            {
+                Numbers = choosenNumbers
+            };
+            var response = await HttpClient.PostAsJsonAsync("api/playedgrid/Create", playedGridDTO);
+
+
+            if (playedGridDTO is null)
             {
                 await InvokeAsync(StateHasChanged);
             }
@@ -55,10 +63,8 @@
                 Navigation.NavigateTo("GridPlayed");
             }
             miaouw = await HttpClient.GetFromJsonAsync<DrawDTO>("api/draw/GetLastDraw");
-            //await GridPlayService.CreatePlayedGrid(choosenNumbers);
             await InvokeAsync(StateHasChanged);
         }
-        //Navigation.NavigateTo("GridPlayed");
     }
 
 

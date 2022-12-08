@@ -13,7 +13,7 @@ namespace _6Draw.Web.Shared
         public int Id { get; set; }
         [MaxLength(30)]
         public string? Numbers { get; set; }
-        public int Gain { get; set; }
+        public int? Gain { get; set; }
         public DateTime Date { get; set; }
     }
 }

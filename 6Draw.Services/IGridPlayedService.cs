@@ -17,6 +17,6 @@ namespace _6Draw.Services
         /// </summary>
         /// <param name="numbersPlayed"></param>
         /// <returns></returns>
-        public Task<string> CreatePlayedGrid(string numbersPlayed);
+        public Task<PlayedGridDTO> CreatePlayedGrid(PlayedGridDTO playedGridDTO);
     }
 }

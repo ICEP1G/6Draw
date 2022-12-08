@@ -38,18 +38,26 @@ namespace _6Draw.Services
             return playedGridDTO;
         }
 
-        public async Task<string> CreatePlayedGrid(string numbersPlayed)
+        public async Task<PlayedGridDTO> CreatePlayedGrid(PlayedGridDTO playedGridDTO)
         {
             Draw draw = _unitOfWork.Draws.GetLastDraw();
 
-            PlayedGrid playedGrid = new(numbersPlayed)
+            PlayedGrid playedGrid = new(playedGridDTO.Numbers)
             {
                 DrawId = draw.Id,
             };
             _unitOfWork.PlayedGrids.Add(playedGrid);
             await _unitOfWork.Complete();
 
-            return playedGrid.AccessCode;
+            PlayedGridDTO wholePlayerGridDTO = new()
+            {
+                Id= playedGrid.Id,
+                AccessCode = playedGrid.AccessCode,
+                Numbers = playedGrid.Numbers,
+                DrawId = draw.Id,
+            };
+
+            return wholePlayerGridDTO;
         }
 
     }

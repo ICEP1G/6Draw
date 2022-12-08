@@ -16,7 +16,7 @@ namespace _6Draw.Web.Server.Controllers
         public PlayedGridController(ILogger<PlayedGridController> logger, IGridPlayedService gridPlayedService)
         {
             _logger = logger;
-            _gridPlayedService= gridPlayedService;
+            _gridPlayedService = gridPlayedService;
         }
 
 
@@ -35,19 +35,18 @@ namespace _6Draw.Web.Server.Controllers
             }
         }
 
-        [HttpPost]
-        public async Task<ActionResult<string>> Create(string numbersPlayed)
+        [HttpPost("Create")]
+        public async Task<ActionResult<PlayedGridDTO>> Create([FromBody] PlayedGridDTO playedGridDTO)
         {
-            var accessCode = await _gridPlayedService.CreatePlayedGrid(numbersPlayed);
+            var wholePlayedGridDTO = await _gridPlayedService.CreatePlayedGrid(playedGridDTO);
 
-            if (accessCode is null)
+            if (wholePlayedGridDTO is null)
             {
-                return "moulmoulmelmel";
                 return BadRequest("Impossible to participate");
             }
             else
             {
-                return accessCode;
+                return wholePlayedGridDTO;
             }
             
         }
