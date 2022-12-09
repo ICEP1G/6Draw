@@ -30,16 +30,6 @@ window.storePlayGridComponentResetGrid = (ref) => {
     }
 };
 
-//--------------------//
-
-var CounterClockComponentUpdateTimer
-
-window.storeCounterClockComponentUpdateTimer = (ref) => {
-    if (ref) {
-        CounterClockComponentUpdateTimer = ref;
-    }
-};
-
 //---------------------------------------------------------//
 
 
@@ -117,21 +107,6 @@ function EnableAllCheckbox() {
     })
     playButton.disabled = true;
 }
-
-
-
-
-//-------------------------Timer-Function-------------------------------//
-
-
-function UpdateTimerToTheClient(tab) {
-    if (CounterClockComponentUpdateTimer) {
-        CounterClockComponentUpdateTimer.invokeMethodAsync('UpdateTimer', tab)
-    }
-}
-
-
-
 
 
 

@@ -1,42 +1,64 @@
-﻿
+﻿@using Microsoft.AspNetCore.SignalR.Client;
+
 
 <div class="ctn-clock-parent" style="">
     <div class="ctn-clock-child">
-        <label class="lbl-clock-text">@minTime</label>
+        <label class="lbl-clock-text">@MinTime</label>
     </div>
     <label class="lbl-clock-doublepoint">:</label>
     <div class="ctn-clock-child">
-        <label class="lbl-clock-text">@secTime</label>
+        <label class="lbl-clock-text">@SecTime</label>
     </div>
 </div>
 
 @code {
+    private HubConnection? hubConnection;
+
+    [Inject] public NavigationManager navigationManager { get; set; }
     [Inject] public IJSRuntime JsRuntime { get; set; }
 
-    protected int minTime { get; private set; }
-    protected int secTime { get; private set; }
+    protected string? MinTime { get; set; }
+    protected string? SecTime { get; set; }
 
 
-    [JSInvokable]
-    public async Task UpdateTimer(int[] timeTab)
+    protected override async Task OnInitializedAsync()
     {
-        minTime = timeTab[0];
-        secTime = timeTab[1];
-
-        await InvokeAsync(StateHasChanged);
-    }
-
-
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
+        // Connect to the SignalR Hub
+        hubConnection = new HubConnectionBuilder()
+            .WithUrl(navigationManager.ToAbsoluteUri("/timerHub"))
+            .Build();
+        
+        // Subscribe to "UpdateTimer" to receive the updated value from the timer by Push Notifications
+        hubConnection.On<int, int>("UpdateTimer", (minTime, secTime) =>
         {
-            // Adding references to JavaScript function to be called on this page with C# code
-            var thisRef = DotNetObjectReference.Create(this);
-            await JsRuntime.InvokeVoidAsync("storeCounterClockComponentUpdateTimer", thisRef);
-        }
+            string min = minTime.ToString();
+            string sec = secTime.ToString();
+            if (minTime < 10)
+            {
+                min = "0" + min;
+            }
+            if(secTime < 10)
+            {
+                sec = "0" + sec;
+            }     
+            MinTime = min;
+            SecTime = sec;
+            StateHasChanged();
+        });
+        await hubConnection.StartAsync();
 
-        await base.OnAfterRenderAsync(firstRender);
+        await base.OnInitializedAsync();
     }
+
+
+
+    //protected override async Task OnAfterRenderAsync(bool firstRender)
+    //{
+    //    if (firstRender)
+    //    {
+    //        
+    //    }
+
+    //    await base.OnAfterRenderAsync(firstRender);
+    //}
 }

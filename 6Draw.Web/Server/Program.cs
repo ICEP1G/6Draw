@@ -13,16 +13,25 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddHostedService<CounterClockService>();
 builder.Services.AddHttpClient<IGridPlayedService, HttpGridPlayedService>();
 builder.Services.AddHttpClient<IDrawService, HttpDrawService>();
-builder.Services.AddScoped<ClockTimerService>();
 
 builder.Services.AddAutoMapper(typeof(Program));
+
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
+
+// Using SignalR for instant communication within the Server and Client app (like push notifications...)
+builder.Services.AddSignalR();
+// Compress the response of an HTTP request to optimize the application
+builder.Services.AddResponseCompression(options =>
+    options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(new[] { "application/octect-stream" })
+);
 
 builder.Services.AddSwaggerGen();
 
 
 var app = builder.Build();
+
+app.UseResponseCompression();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -52,11 +61,12 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-//app.UseAuthentication();
-//app.UseAuthorization();
-
 app.MapRazorPages();
 app.MapControllers();
+
+// Adding our wanted hub to be include within the app
+app.MapHub<TimerHub>("/timerHub");
+
 app.MapFallbackToFile("index.html");
 
 app.Run();

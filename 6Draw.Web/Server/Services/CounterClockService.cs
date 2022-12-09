@@ -3,6 +3,7 @@ using _6Draw.Data.Model;
 using _6Draw.Services;
 using _6Draw.Web.Shared;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 
@@ -10,24 +11,25 @@ namespace _6Draw.Web.Server.Services
 {
     public class CounterClockService : BackgroundService
     {
-        private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(1));
+        // We need too create a IHubContext in order to inject our TimerHub into our constructor from a HostedService
+        private readonly IHubContext<TimerHub> _timerHub;
         private readonly IUnitOfWork _unitOfWork;
-        private readonly ClockTimerService _timerService;
+
+        private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(1));
 
         public int minTime { get; private set; }
         public int secTime { get; private set; }
 
-        // Creating a ServiceScopeFactory to use our scope services into our singleton
-        public CounterClockService(IServiceScopeFactory serviceScopeFactory)
+        public CounterClockService(IHubContext<TimerHub> timerHub, IServiceScopeFactory serviceScopeFactory)
         {
+            _timerHub = timerHub;
+            // Creating a ServiceScopeFactory to use our scope services into our singleton
             IServiceScope scope = serviceScopeFactory.CreateScope();
             _unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
-            _timerService = scope.ServiceProvider.GetRequiredService<ClockTimerService>();
-
+            
             minTime = 5;
             secTime = 0;
         }
-
 
         
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -62,10 +64,11 @@ namespace _6Draw.Web.Server.Services
                 minTime = 5;
                 secTime = 0;
             }
-            int[] timeTab = new int[] { minTime, secTime };
+            int min = minTime;
+            int sec = secTime;
 
-            _timerService.GetTimeFromCounter(timeTab);
-
+            // Send the result to the client via SignalR
+            await _timerHub.Clients.All.SendAsync("UpdateTimer", min, sec);
         }
 
 
