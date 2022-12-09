@@ -1,6 +1,7 @@
 using _6Draw.Data;
 using _6Draw.Services;
 using _6Draw.Web.Server.Services;
+using _6Draw.Web.Shared;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,11 +13,14 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddHostedService<CounterClockService>();
 builder.Services.AddHttpClient<IGridPlayedService, HttpGridPlayedService>();
 builder.Services.AddHttpClient<IDrawService, HttpDrawService>();
+builder.Services.AddScoped<ClockTimerService>();
 
+builder.Services.AddAutoMapper(typeof(Program));
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
 builder.Services.AddSwaggerGen();
+
 
 var app = builder.Build();
 

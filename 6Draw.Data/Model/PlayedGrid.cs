@@ -25,7 +25,7 @@ namespace _6Draw.Data.Model
         public int DrawId { get; set; }
         public Draw Draw { get; set; }
 
-        protected string GenerateShortGUID()
+        public static string GenerateShortGUID()
         {
             Guid guid = Guid.NewGuid();
             ShortGuid shortGuid = guid;

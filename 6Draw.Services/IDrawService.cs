@@ -29,12 +29,5 @@ namespace _6Draw.Services
         /// </summary>
         /// <returns></returns>
         public Task<DrawDTO> GetTheLastDraw();
-
-        ///// <summary>
-        ///// Retrieve an instance of a Data Transfert Object Draw to create a real object Draw
-        ///// </summary>
-        ///// <param name="drawDTO"></param>
-        ///// <returns></returns>
-        //public Task<bool> CreateDraw(DrawDTO drawDTO);
     }
 }

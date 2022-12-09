@@ -1,6 +1,7 @@
 ﻿using _6Draw.Data;
 using _6Draw.Data.Model;
 using _6Draw.Web.Shared;
+using AutoMapper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,11 +17,15 @@ namespace _6Draw.Services
     {
         private readonly HttpClient _httpClient;
         private readonly IUnitOfWork _unitOfWork;
-        public HttpDrawService(HttpClient httpClient, IUnitOfWork unitOfWork)
+        private readonly IMapper _mapper;
+        
+        public HttpDrawService(HttpClient httpClient, IUnitOfWork unitOfWork, IMapper mapper)
         {
             _httpClient = httpClient;
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
+
 
 
         public async Task<DrawDTO> GetDraw(int id)
@@ -31,10 +36,10 @@ namespace _6Draw.Services
             {
                 DrawDTO drawDTO = new()
                 {
-                    Id= draw.Id,
-                    Date= draw.Date,
-                    Gain= draw.Gain,
-                    Numbers= draw.Numbers,
+                    Id = draw.Id,
+                    Date = draw.Date,
+                    Gain = draw.Gain,
+                    Numbers = draw.Numbers,
                 };
                 return drawDTO;
             }

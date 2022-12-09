@@ -21,7 +21,7 @@ namespace _6Draw.Web.Server.Controllers
 
 
         [HttpGet("GetByAccessCode/{accessCode}")]
-        public async Task<ActionResult<PlayedGridDTO>> GetByAccessCode(string accessCode)
+        public async Task<ActionResult<PlayedGridDTO>> GetByAccessCode(string accessCode, CancellationToken token)
         {
             var playedGridDTO = _gridPlayedService.GetPlayedGridByAccessCode(accessCode);
 
@@ -36,7 +36,7 @@ namespace _6Draw.Web.Server.Controllers
         }
 
         [HttpPost("Create")]
-        public async Task<ActionResult<string>> Create([FromBody] string numbersPlayed)
+        public async Task<ActionResult<string>> Create([FromBody] string numbersPlayed, CancellationToken token)
         {
             var accessCode = await _gridPlayedService.CreatePlayedGrid(numbersPlayed);
 

@@ -2,6 +2,7 @@
 using _6Draw.Data.Model;
 using _6Draw.Services;
 using _6Draw.Web.Shared;
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 
 namespace _6Draw.Web.Server.Controllers
@@ -13,17 +14,19 @@ namespace _6Draw.Web.Server.Controllers
         private readonly ILogger<PlayedGridController> _logger;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IDrawService _drawService;
+        private readonly IMapper _mapper;
 
-        public DrawController(ILogger<PlayedGridController> logger, IUnitOfWork unitOfWork, IDrawService drawService)
+        public DrawController(ILogger<PlayedGridController> logger, IUnitOfWork unitOfWork, IDrawService drawService, IMapper mapper)
         {
             _logger = logger;
             _unitOfWork = unitOfWork;
             _drawService = drawService;
+            _mapper = mapper;
         }
 
 
         [HttpGet("GetById/{id}")]
-        public async Task<ActionResult<DrawDTO>> GetById(int id)
+        public async Task<ActionResult<DrawDTO>> GetById(int id, CancellationToken token)
         {
             var drawDTO = _drawService.GetDraw(id);
 
@@ -38,7 +41,7 @@ namespace _6Draw.Web.Server.Controllers
         }
 
         [HttpGet("GetByAccessCode/{accessCode}")]
-        public async Task<ActionResult<DrawDTO>> GetByAccessCode(string accessCode)
+        public async Task<ActionResult<DrawDTO>> GetByAccessCode(string accessCode, CancellationToken token)
         {
             var drawDTO = _drawService.GetDrawByAccessCode(accessCode);
 
@@ -67,20 +70,6 @@ namespace _6Draw.Web.Server.Controllers
                 return await drawDTO;
             }
         }
-
-        //[HttpPost]
-        //public async Task<ActionResult<bool>> CreateDraw(DrawDTO drawDTO)
-        //{
-        //    try
-        //    {
-        //        _drawService
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        _logger.LogError($"Something went wrong when creating a Draw object : {ex}");
-        //        return StatusCode(500, "Internal server error");
-        //    }
-        //}
 
 
     }

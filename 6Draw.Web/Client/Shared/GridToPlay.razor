@@ -39,25 +39,27 @@
 
     protected string choosenNumbers { get; set; }
 
+
+    // Send the numbers played to the API and go to the GridPlayed page if the result is OK
     public async Task ValidateAndNavigate()
     {
         if (ChoosenNumbers.Count == 6)
         {
             choosenNumbers = string.Join<int>(",", ChoosenNumbers);
             var response = await HttpClient.PostAsJsonAsync("api/playedgrid/Create", choosenNumbers);
-
-            if (response is null)
+            string accessCode = await response.Content.ReadAsStringAsync();
+            if (accessCode is null)
             {
                 await InvokeAsync(StateHasChanged);
             }
             else
             {
-                Navigation.NavigateTo("GridPlayed");
+                Navigation.NavigateTo($"GridPlayed/{accessCode}");
             }
         }
     }
 
-
+    // Allow the user to select and deselect numbers in the grid correctly without encoutering any issue
     [JSInvokable]
     public async Task AddOrRemoveNumbers(string[] responseTab)
     {
@@ -85,8 +87,7 @@
         await InvokeAsync(StateHasChanged);
     }
 
-
-
+    // Clear all the grid from the selected numbers
     [JSInvokable]
     public async Task ResetTheGrid()
     {

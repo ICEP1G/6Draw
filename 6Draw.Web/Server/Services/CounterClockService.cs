@@ -12,6 +12,8 @@ namespace _6Draw.Web.Server.Services
     {
         private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(1));
         private readonly IUnitOfWork _unitOfWork;
+        private readonly ClockTimerService _timerService;
+
         public int minTime { get; private set; }
         public int secTime { get; private set; }
 
@@ -20,6 +22,7 @@ namespace _6Draw.Web.Server.Services
         {
             IServiceScope scope = serviceScopeFactory.CreateScope();
             _unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+            _timerService = scope.ServiceProvider.GetRequiredService<ClockTimerService>();
 
             minTime = 5;
             secTime = 0;
@@ -36,7 +39,7 @@ namespace _6Draw.Web.Server.Services
         }
 
         // A 5min timer who create a Draw every 5min and update it when count is at 0
-        public async Task<int[]> ClockCountDownAsync()
+        public async Task ClockCountDownAsync()
         {
             if (secTime == 0 && minTime != 0)
             {
@@ -61,7 +64,8 @@ namespace _6Draw.Web.Server.Services
             }
             int[] timeTab = new int[] { minTime, secTime };
 
-            return timeTab;
+            _timerService.GetTimeFromCounter(timeTab);
+
         }
 
 

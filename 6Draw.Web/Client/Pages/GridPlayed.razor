@@ -1,4 +1,4 @@
-﻿@page "/GridPlayed"
+﻿@page "/GridPlayed/{accessCode}"
 @using _6Draw.Web.Shared
 
 <section class="ctn-numbersPlayed">
@@ -12,7 +12,7 @@
         <label class="thankYou" >Thank you for your participation !</label>
         <div class="ctn-Code">
             <label class="lbl-YourCode">Your code :</label>
-            <label class="lbl-Code">ZdfETK0AzEy6APQFb45dSQ</label>
+            <label class="lbl-Code">@accessCode</label>
             <button class="copyPastButton" ></button>
         </div>
         <h4 class="colorLightLightGrey">You can check the draw results when the timer is down or you <br> can return on the main page by clicking on the RETURN button bellow</h4>
@@ -47,5 +47,9 @@
 @code {
     [Inject] public NavigationManager Navigation { get; set; }
 
+    [Parameter]
+    public string accessCode { get; set; }
+
     protected string ReturnHome { get; private set; } = "/";
+    
 }

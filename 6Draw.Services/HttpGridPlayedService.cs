@@ -47,8 +47,8 @@ namespace _6Draw.Services
                 DrawId = draw.Id,
             };
             _unitOfWork.PlayedGrids.Add(playedGrid);
+            draw.Gain = draw.Gain + 1;
             await _unitOfWork.Complete();
-
 
             return playedGrid.AccessCode;
         }

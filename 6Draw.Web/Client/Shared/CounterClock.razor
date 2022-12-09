@@ -2,15 +2,41 @@
 
 <div class="ctn-clock-parent" style="">
     <div class="ctn-clock-child">
-        <label class="lbl-clock-text">05</label>
+        <label class="lbl-clock-text">@minTime</label>
     </div>
     <label class="lbl-clock-doublepoint">:</label>
     <div class="ctn-clock-child">
-        <label class="lbl-clock-text">00</label>
+        <label class="lbl-clock-text">@secTime</label>
     </div>
 </div>
 
 @code {
+    [Inject] public IJSRuntime JsRuntime { get; set; }
+
     protected int minTime { get; private set; }
     protected int secTime { get; private set; }
+
+
+    [JSInvokable]
+    public async Task UpdateTimer(int[] timeTab)
+    {
+        minTime = timeTab[0];
+        secTime = timeTab[1];
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Adding references to JavaScript function to be called on this page with C# code
+            var thisRef = DotNetObjectReference.Create(this);
+            await JsRuntime.InvokeVoidAsync("storeCounterClockComponentUpdateTimer", thisRef);
+        }
+
+        await base.OnAfterRenderAsync(firstRender);
+    }
 }
