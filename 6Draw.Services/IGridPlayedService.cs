@@ -13,10 +13,10 @@ namespace _6Draw.Services
         public Task<PlayedGridDTO> GetPlayedGridByAccessCode(string accessCode);
 
         /// <summary>
-        /// Retrieve the numbers played from a played grid to create a real object PlayedGrid and return his AccessCode
+        /// Retrieve the numbers played from a played grid to create a real object PlayedGrid and return his accessCode
         /// </summary>
         /// <param name="numbersPlayed"></param>
         /// <returns></returns>
-        public Task<PlayedGridDTO> CreatePlayedGrid(PlayedGridDTO playedGridDTO);
+        public Task<string> CreatePlayedGrid(string numbersPlayed);
     }
 }

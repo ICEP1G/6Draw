@@ -36,17 +36,17 @@ namespace _6Draw.Web.Server.Controllers
         }
 
         [HttpPost("Create")]
-        public async Task<ActionResult<PlayedGridDTO>> Create([FromBody] PlayedGridDTO playedGridDTO)
+        public async Task<ActionResult<string>> Create([FromBody] string numbersPlayed)
         {
-            var wholePlayedGridDTO = await _gridPlayedService.CreatePlayedGrid(playedGridDTO);
+            var accessCode = await _gridPlayedService.CreatePlayedGrid(numbersPlayed);
 
-            if (wholePlayedGridDTO is null)
+            if (accessCode is null)
             {
                 return BadRequest("Impossible to participate");
             }
             else
             {
-                return wholePlayedGridDTO;
+                return accessCode;
             }
             
         }
