@@ -33,6 +33,8 @@ namespace _6Draw.Services
                 Id= playedGrid.Id,
                 AccessCode= accessCode,
                 Numbers = playedGrid.Numbers,
+                RightNumbers= playedGrid.RightNumbers,
+                GainEarned= playedGrid.GainEarned,
             };
 
             return playedGridDTO;
@@ -47,7 +49,7 @@ namespace _6Draw.Services
                 DrawId = draw.Id,
             };
             _unitOfWork.PlayedGrids.Add(playedGrid);
-            draw.Gain = draw.Gain + 1;
+            draw.Gain = draw.Gain + 1f;
             await _unitOfWork.Complete();
 
             return playedGrid.AccessCode;

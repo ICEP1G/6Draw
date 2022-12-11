@@ -33,6 +33,7 @@ namespace _6Draw.Data.Repositories
             return Context.Set<TEntity>().FirstOrDefault(predicate);
         }
 
+
         public IEnumerable<TEntity> Find(Expression<Func<TEntity, bool>> predicate)
         {
             return Context.Set<TEntity>().Where(predicate);

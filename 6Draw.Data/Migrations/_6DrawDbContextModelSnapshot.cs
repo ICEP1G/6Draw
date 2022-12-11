@@ -33,8 +33,8 @@ namespace _6Draw.Data.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Gain")
-                        .HasColumnType("int");
+                    b.Property<float>("Gain")
+                        .HasColumnType("real");
 
                     b.Property<string>("Numbers")
                         .HasMaxLength(30)
@@ -61,9 +61,15 @@ namespace _6Draw.Data.Migrations
                     b.Property<int>("DrawId")
                         .HasColumnType("int");
 
+                    b.Property<float?>("GainEarned")
+                        .HasColumnType("real");
+
                     b.Property<string>("Numbers")
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
+
+                    b.Property<int?>("RightNumbers")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

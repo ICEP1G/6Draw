@@ -1,9 +1,11 @@
 ﻿using _6Draw.Data;
 using _6Draw.Data.Model;
 using _6Draw.Services;
+using _6Draw.Web.Client.Pages;
 using _6Draw.Web.Shared;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
+using Newtonsoft.Json.Linq;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 
@@ -56,14 +58,19 @@ namespace _6Draw.Web.Server.Services
             }
             else if (secTime != 0)
             {
+                if (minTime == 4 && secTime == 30)
+                {
+                    await DrawAndAddNumbers();
+                }
                 secTime = secTime - 1;
             }
             else if(minTime == 0 && secTime == 0)
             {
-                await DrawAndAddNumbers();
+                //await DrawAndAddNumbers();
                 minTime = 5;
                 secTime = 0;
             }
+            
             int min = minTime;
             int sec = secTime;
 
@@ -97,7 +104,70 @@ namespace _6Draw.Web.Server.Services
             }
             string numbers = string.Join<int>(',', drawNumbers);
             draw.Numbers = numbers;
+            //draw.Gain = draw.PlayerGrids.Count();
 
+            await _unitOfWork.Complete();
+
+            await CheckForRightNumbers(draw);
+        }
+
+
+        // Define the numbers of valid numbers between all played grid for one draw
+        public async Task CheckForRightNumbers(Draw draw)
+        {
+            var playedGrids = _unitOfWork.PlayedGrids.Find(p => p.DrawId == draw.Id);
+
+            int[] drawedNumbersTab = Array.ConvertAll(draw.Numbers.Split(','), int.Parse);
+            IEnumerable<int> rightNumbers;
+
+            // Loop between the played grids and compare the played numbers with those from the draw
+            foreach (var playedGrid in playedGrids)
+            {
+                int[] playedNumberTab = Array.ConvertAll(playedGrid.Numbers.Split(','), int.Parse);
+                rightNumbers = playedNumberTab.Intersect(drawedNumbersTab);
+
+                playedGrid.RightNumbers = rightNumbers.Count();
+            }
+            await _unitOfWork.Complete();
+            await ShareTheGainBetweenPlayedGrid(draw, playedGrids);
+        }
+
+
+        // Share the gain between all grid played
+        public async Task ShareTheGainBetweenPlayedGrid(Draw draw, IEnumerable<PlayedGrid> playedGrid)
+        {
+            // Total gain for 6, 5 and 4 numbers
+            float sixNumbersGainJackpot = draw.Gain / 100f * 60f;
+            float fiveNumbersGainJackpot = draw.Gain / 100f * 20f;
+            float fourNumbersGainJackpot = draw.Gain / 100f * 20f;
+
+            // Get played grids by there right numbers count
+            IEnumerable<PlayedGrid> sixRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 6);
+            IEnumerable<PlayedGrid> fiveRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 5);
+            IEnumerable<PlayedGrid> fourRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 4);
+            IEnumerable<PlayedGrid> zeroTothreeRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers < 4);
+
+            // Calcul the gain for each gain range for each played grids
+            float singleGridGainSixNumbers = sixNumbersGainJackpot / (float)sixRightNumbersPgrid.Count();
+            float singleGridGainFiveNumbers = fiveNumbersGainJackpot / (float)fiveRightNumbersPgrid.Count();
+            float singleGridGainFourNumbers = fourNumbersGainJackpot / (float)fourRightNumbersPgrid.Count();
+
+            IEnumerable<PlayedGrid> allPlayedGrids = sixRightNumbersPgrid.Union(fiveRightNumbersPgrid).Union(fourRightNumbersPgrid).Union(zeroTothreeRightNumbersPgrid);
+
+            foreach (var gridPlayed in allPlayedGrids)
+            {
+                switch (gridPlayed.RightNumbers)
+                {
+                    case 6: gridPlayed.GainEarned = singleGridGainSixNumbers;
+                        break;
+                    case 5: gridPlayed.GainEarned = singleGridGainFiveNumbers;
+                        break;
+                    case 4: gridPlayed.GainEarned = singleGridGainFourNumbers;
+                        break;
+                    default: gridPlayed.GainEarned = 0;
+                        break;
+                }
+            }
             await _unitOfWork.Complete();
         }
         

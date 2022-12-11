@@ -15,6 +15,8 @@ namespace _6Draw.Web.Shared
         public string? Numbers { get; set; }
         [MaxLength(30)]
         public string? AccessCode { get; set; }
+        public int? RightNumbers { get; set; }
+        public float? GainEarned { get; set; }
         public int DrawId { get; set; }
     }
 }

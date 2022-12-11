@@ -22,8 +22,12 @@ namespace _6Draw.Data.Model
         public override string? Numbers { get; set; }
         [MaxLength(30)]
         public string AccessCode { get; set; }
+        public int? RightNumbers { get; set; }
+        public float? GainEarned { get; set; }
         public int DrawId { get; set; }
         public Draw Draw { get; set; }
+
+
 
         public static string GenerateShortGUID()
         {

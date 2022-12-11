@@ -19,7 +19,7 @@ namespace _6Draw.Data.Model
         public override int Id { get; set; }
         [MaxLength(30)]
         public override string? Numbers { get; set; }
-        public int Gain { get; set; }
+        public float Gain { get; set; }
         public DateTime Date { get; set; }
         public List<PlayedGrid>? PlayerGrids { get; set; }
     }
