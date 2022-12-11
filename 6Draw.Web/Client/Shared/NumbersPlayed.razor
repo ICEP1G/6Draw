@@ -7,5 +7,10 @@
 </div>
 
 @code {
+    [Inject] NavigationManager Navigation { get; set; }
+
+
     public int[] PlayedNumbers { get; set; } = new int[] { 6, 10, 25, 30, 42, 45 };
+
+
 }

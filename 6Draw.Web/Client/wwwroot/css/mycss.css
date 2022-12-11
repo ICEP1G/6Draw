@@ -658,7 +658,7 @@ input[type="text"] {
 
 .ctn-Code {
     height: 40px;
-    width: 400px;
+    width: 360px;
     display: flex;
     flex-direction: row;
     box-shadow: 2px 2px 4px rgb(0 0 0 /25%);
@@ -689,9 +689,9 @@ input[type="text"] {
     color: #32373B;
 }
 
-.copyPastButton {
+/*.copyPastButton {
     width: 40px;
-}
+}*/
 
 /*----*/
 

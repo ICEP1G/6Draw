@@ -1,20 +1,75 @@
-﻿@page "/ResultGrid"
+﻿@page "/ResultGrid/{AccessCode}"
+@using _6Draw.Web.Shared
 
-<BallsResult></BallsResult>
+
+<section class="ctn-ResultGrid-Result">
+    <div class="ctn-ResultGrid-Result-parent">
+        <div class="results-Child-ctn">
+            @{
+                foreach (var result in DrawResults)
+                {
+                    <figure class="ball"><div class="ball-number-@i">@result</div></figure>
+                    i++;
+                }
+            }
+        </div>
+        <div class="result-Child-Line"></div>
+    </div>
+</section>
+
 
 <Informer>Draw results from  at  </Informer>
 
-<NumbersPlayed></NumbersPlayed>
+
+<section class="ctn-ResultGrid-NumbersPlayed">
+    <div class="ctn-NumbersPlayed" >
+        <h2 class="colorAnthra" style="margin-bottom: 12px !important">Your played numbers for this draw</h2>
+        <div class="ctn-numbersPlayed-ctn" style="width: 100%">
+            @{
+                foreach (var number in PlayedGridNumbers)
+                {
+                    <label class="result-number" >@number</label>
+                }
+            }
+        </div>
+    </div>
+</section>
+
 
 <section class="ctn-ResultGrid-GainEarned">
     <div class="ctn-ResultGrid-GainEarned-ctn" >
-        <h3 style="margin-bottom: 0;">Congratulation !</h3>
-        <h2 class="colorWhite" style="margin-bottom: 0;" >The grid you've played contain <br> 4 numbers in this draw</h2>
-        <h4 class="colorLightLightGrey">The gain for 4 right numbers is 20% of the jackpot and is shared <br> between all participants who have 4 right numbers</h4>
+        <h3 style="margin-bottom: 16px;">Congratulation !</h3>
+        <h2 class="colorWhite" style="margin-bottom: 16px;" >The grid you've played contain <br> 4 numbers in this draw</h2>
+        <h4 class="colorLightLightGrey" style="margin-bottom:12px">The gain for 4 right numbers is 20% of the jackpot and is shared <br> between all participants who have 4 right numbers</h4>
         <Gain></Gain>
     </div>
 </section>
 
+
+
 @code {
+    [Inject] public NavigationManager Navigation { get; set; }
+    [Inject] public HttpClient HttpClient { get; set; }
+
+    [Parameter]
+    public string AccessCode { get; set; }
+
+    //protected int[] ResultTab { get; set; } = new int[] { 8, 13, 25, 18, 30, 42 };
+    public string[] PlayedGridNumbers { get; set; } = new string[] {};
+    public string[] DrawResults { get; set; } = new string[] {};
+
+    protected int i { get; private set; } = 1;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        var draw = await HttpClient.GetFromJsonAsync<DrawDTO>($"api/draw/GetByAccessCode/{AccessCode}");
+        DrawResults = draw.Numbers.Split(',');
+
+        var playedGrid = await HttpClient.GetFromJsonAsync<PlayedGridDTO>($"api/playedgrid/GetByAccessCode/{AccessCode}");
+        PlayedGridNumbers = playedGrid.Numbers.Split(',');
+
+        await base.OnInitializedAsync();
+    }
 
 }

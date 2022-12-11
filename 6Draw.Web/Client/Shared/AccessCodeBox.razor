@@ -1,11 +1,51 @@
-﻿<div class="home-CheckDraw-ctn">
-    <input type="text" class="home-CheckDraw-Input">
-    <button class="btn-fusion btn-primary" @onclick="() => Navigation.NavigateTo(ResultPage)">CHECK</button>
+﻿@using System.ComponentModel.DataAnnotations;
+@using System.Text.RegularExpressions;
+@using CSharpVitamins;
+
+
+<div class="home-CheckDraw-ctn">
+    <input type="text" placeholder="@PlaceHolder" class="home-CheckDraw-Input" @bind-value="AccessCode" @bind-value:event="oninput" >
+    <button class="btn-fusion btn-primary" @onclick="(() => VerifyCodeAndNavigate(AccessCode))">CHECK</button>
+    <label>@AccessCode</label>
+    @*<button class="btn-fusion btn-primary" @onclick="() => Navigation.NavigateTo(ResultPage)">CHECK</button>*@
 </div>
 
 @code {
-
     [Inject] public NavigationManager Navigation { get; set; }
 
-    protected string ResultPage { get; private set; } = "ResultGrid";
+    [Required, StringLength(22, MinimumLength = 22)]
+    public string? AccessCode { get; set; }
+    private string PlaceHolder { get; set; } = "Enter your code here";
+
+    public async Task VerifyCodeAndNavigate(string accessCode)
+    {
+        if (string.IsNullOrEmpty(accessCode))
+        {
+            PlaceHolder = "This space can't be empty";
+        }
+        else
+        {
+            Regex regexGUID = new("^(?:\\{{0,1}(?:[0-9a-fA-F]){8}-(?:[0-9a-fA-F]){4}-(?:[0-9a-fA-F]){4}-(?:[0-9a-fA-F]){4}-(?:[0-9a-fA-F]){12}\\}{0,1})$");
+            //Regex regexGUID = new("(^([0-9A-Fa-f]{8}[-]?[0-9A-Fa-f]{4}[-]?[0-9A-Fa-f]{4}[-]?[0-9A-Fa-f]{4}[-]?[0-9A-Fa-f]{12})$)");
+            //Regex regexGUID = new(@"^(\{{0,1}([0-9a-fA-F]){8}-([0-9a-fA-F]){4}-([0-9a-fA-F]){4}-([0-9a-fA-F]){4}-([0-9a-fA-F]){12}\}{0,1})$");
+
+            ShortGuid shortGuidAccessCode = accessCode;
+            string accessCodeGuid = shortGuidAccessCode.Guid.ToString();
+
+            if (regexGUID.IsMatch(accessCodeGuid))
+            {
+                string actualPageUri = Navigation.BaseUri;
+
+                Navigation.NavigateTo($"{actualPageUri}ResultGrid/{AccessCode}");
+            }
+            else
+            {
+                PlaceHolder = "Code invalid";
+                StateHasChanged();
+            }
+        }
+        
+    }
+
+
 }

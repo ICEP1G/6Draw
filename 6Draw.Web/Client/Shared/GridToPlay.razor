@@ -59,6 +59,24 @@
         }
     }
 
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Adding references to JavaScript function to be called on this page with C# code
+            var thisRef = DotNetObjectReference.Create(this);
+            await JsRuntime.InvokeVoidAsync("storePlayGridComponent", thisRef);
+            await JsRuntime.InvokeVoidAsync("storePlayGridComponentResetGrid", thisRef);
+        }
+
+        await base.OnAfterRenderAsync(firstRender);
+    }
+
+
+    //----------------------------------------------JS Invokable functions-----------------------------------------------//
+
+
     // Allow the user to select and deselect numbers in the grid correctly without encoutering any issue
     [JSInvokable]
     public async Task AddOrRemoveNumbers(string[] responseTab)
@@ -83,9 +101,9 @@
             ChoosenNumbers.Remove(value);
             await JsRuntime.InvokeVoidAsync("EnableAllCheckbox");
         }
-
         await InvokeAsync(StateHasChanged);
     }
+
 
     // Clear all the grid from the selected numbers
     [JSInvokable]
@@ -97,17 +115,6 @@
 
 
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            // Adding references to JavaScript function to be called on this page with C# code
-            var thisRef = DotNetObjectReference.Create(this);
-            await JsRuntime.InvokeVoidAsync("storePlayGridComponent", thisRef);
-            await JsRuntime.InvokeVoidAsync("storePlayGridComponentResetGrid", thisRef);
-        }
-
-        await base.OnAfterRenderAsync(firstRender);
-    }
+    
 
 }
