@@ -13,6 +13,7 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddHostedService<CounterClockService>();
 builder.Services.AddHttpClient<IGridPlayedService, HttpGridPlayedService>();
 builder.Services.AddHttpClient<IDrawService, HttpDrawService>();
+builder.Services.AddScoped<ProcessBackgroundTaskService>();
 
 builder.Services.AddAutoMapper(typeof(Program));
 
