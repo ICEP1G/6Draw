@@ -30,7 +30,7 @@ namespace _6Draw.Services
 
         public async Task<DrawDTO> GetDraw(int id)
         {
-            var draw = _unitOfWork.Draws.Get(id);
+            var draw = await _unitOfWork.Draws.Get(id);
 
             if (draw != null)
             {
@@ -69,7 +69,7 @@ namespace _6Draw.Services
 
         public async Task<DrawDTO> GetTheLastDraw()
         {
-            var draw = _unitOfWork.Draws.GetLastDraw();
+            var draw = await _unitOfWork.Draws.GetLastDraw();
 
             if (draw != null)
             {

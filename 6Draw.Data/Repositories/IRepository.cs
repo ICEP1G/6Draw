@@ -9,8 +9,8 @@ namespace _6Draw.Data.Repositories
 {
     public interface IRepository<TEntity> where TEntity : class
     {
-        TEntity Get(int id);
-        IEnumerable<TEntity> GetAll();
+        Task<TEntity> Get(int id);
+        Task<IEnumerable<TEntity>> GetAll();
         TEntity FindBy(Func<TEntity, bool> predicate);
         IEnumerable<TEntity> Find(Expression<Func<TEntity, bool>> predicate);
 

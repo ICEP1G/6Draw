@@ -17,7 +17,7 @@
     <div class="ctn-Info-Gain">
         <div class="ctn-Info-Gain-Element">
             <label class="lbl-ActualGain">ACTUAL GAIN</label>
-            <label class="lbl-Gain">10 €</label>
+            <label class="lbl-Gain">@Draw.Gain €</label>
         </div>
     </div>
     <div class="ctn-Info-HowToPlayGain">
@@ -40,5 +40,15 @@
 
 @code {
     [Inject] public HttpClient HttpClient { get; set; }
+
+    protected DrawDTO? Draw { get; set; } = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var draw = await HttpClient.GetFromJsonAsync<DrawDTO>("api/draw/GetLastDraw");
+        Draw = draw;
+
+        await base.OnInitializedAsync();
+    }
 
 }

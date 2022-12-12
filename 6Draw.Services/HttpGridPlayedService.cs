@@ -42,7 +42,7 @@ namespace _6Draw.Services
 
         public async Task<string> CreatePlayedGrid(string numbersPlayed)
         {
-            Draw draw = _unitOfWork.Draws.GetLastDraw();
+            var draw = await _unitOfWork.Draws.GetLastDraw();
 
             PlayedGrid playedGrid = new(numbersPlayed)
             {

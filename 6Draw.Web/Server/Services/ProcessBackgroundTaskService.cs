@@ -7,6 +7,7 @@ namespace _6Draw.Web.Server.Services
     {
         private readonly IUnitOfWork _unitOfWork;
 
+
         public ProcessBackgroundTaskService(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
@@ -16,11 +17,12 @@ namespace _6Draw.Web.Server.Services
         // Update the Draw by adding the result of the draw
         public async Task DrawAndAddNumbers()
         {
-            Draw draw = _unitOfWork.Draws.GetLastDraw();
+            var draw = await _unitOfWork.Draws.GetLastDraw();
 
             int[] drawNumbers = new int[6];
             Random random = new();
 
+            // Assign the numbers to the draw excluding the duplicated numbers
             for (int i = 0; i < 6; i++)
             {
                 int RandomNumber;
@@ -33,7 +35,6 @@ namespace _6Draw.Web.Server.Services
             }
             string numbers = string.Join<int>(',', drawNumbers);
             draw.Numbers = numbers;
-
             await _unitOfWork.Complete();
 
             await CheckForRightNumbers(draw);

@@ -1,4 +1,5 @@
 ﻿using _6Draw.Data.Model;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,9 +16,9 @@ namespace _6Draw.Data.Repositories
         }
 
 
-        public Draw GetLastDraw()
+        public async Task<Draw> GetLastDraw()
         {
-            return Context.Set<Draw>().OrderByDescending(d => d.Id).FirstOrDefault();
+            return await Context.Set<Draw>().OrderByDescending(d => d.Id).FirstOrDefaultAsync();
         }
 
 

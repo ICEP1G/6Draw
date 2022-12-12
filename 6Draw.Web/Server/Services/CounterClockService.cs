@@ -16,8 +16,6 @@ namespace _6Draw.Web.Server.Services
     {
         // We need too create a IHubContext in order to inject our TimerHub into our constructor from a HostedService
         private readonly IHubContext<TimerHub> _timerHub;
-        //private readonly IUnitOfWork _unitOfWork;
-        //private readonly ProcessBackgroundTaskService _processTask;
         private readonly IServiceScopeFactory _serviceScopeFactory;
 
         private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(1));
@@ -43,6 +41,7 @@ namespace _6Draw.Web.Server.Services
             }
         }
 
+
         // A 5min timer who create a Draw every 5min and update it when count is at 0
         public async Task ClockCountDownAsync()
         {
@@ -50,6 +49,7 @@ namespace _6Draw.Web.Server.Services
             {
                 if (minTime == 5)
                 {
+                    // We need to use a serviceScopeFactory for using our Scoped Services into a HostedService (BackgroundService) ***
                     using (var scope = _serviceScopeFactory.CreateScope())
                     {
                         var unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
@@ -66,6 +66,7 @@ namespace _6Draw.Web.Server.Services
             {
                 if (minTime == 4 && secTime == 30)
                 {
+                    // ***
                     using (var scope = _serviceScopeFactory.CreateScope())
                     {
                         var unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
@@ -87,102 +88,7 @@ namespace _6Draw.Web.Server.Services
             int sec = secTime;
 
             // Send the result to the client via SignalR
-            await _timerHub.Clients.All.SendAsync("UpdateTimer", min, sec);
-            
+            await _timerHub.Clients.All.SendAsync("UpdateTimer", min, sec); 
         }
-
-
-        public async Task StopTimerAsync()
-        {
-
-        }
-
-        //// Update the Draw by adding the result of the draw
-        //public async Task DrawAndAddNumbers()
-        //{
-        //    Draw draw = _unitOfWork.Draws.GetLastDraw();
-
-        //    int[] drawNumbers = new int[6];
-        //    Random random = new();
-
-        //    for (int i = 0; i < 6; i++)
-        //    {
-        //        int RandomNumber;
-        //        do
-        //        {
-        //            RandomNumber = random.Next(1, 49);
-        //        } while (drawNumbers.Contains(RandomNumber));
-        //        drawNumbers[i] = RandomNumber;
-                
-        //    }
-        //    string numbers = string.Join<int>(',', drawNumbers);
-        //    draw.Numbers = numbers;
-        //    //draw.Gain = draw.PlayerGrids.Count();
-
-        //    await _unitOfWork.Complete();
-
-        //    await CheckForRightNumbers(draw);
-        //}
-
-
-        //// Define the numbers of valid numbers between all played grid for one draw
-        //public async Task CheckForRightNumbers(Draw draw)
-        //{
-        //    var playedGrids = _unitOfWork.PlayedGrids.Find(p => p.DrawId == draw.Id);
-
-        //    int[] drawedNumbersTab = Array.ConvertAll(draw.Numbers.Split(','), int.Parse);
-        //    IEnumerable<int> rightNumbers;
-
-        //    // Loop between the played grids and compare the played numbers with those from the draw
-        //    foreach (var playedGrid in playedGrids)
-        //    {
-        //        int[] playedNumberTab = Array.ConvertAll(playedGrid.Numbers.Split(','), int.Parse);
-        //        rightNumbers = playedNumberTab.Intersect(drawedNumbersTab);
-
-        //        playedGrid.RightNumbers = rightNumbers.Count();
-        //    }
-        //    await _unitOfWork.Complete();
-        //    await ShareTheGainBetweenPlayedGrid(draw, playedGrids);
-        //}
-
-
-        //// Share the gain between all grid played
-        //public async Task ShareTheGainBetweenPlayedGrid(Draw draw, IEnumerable<PlayedGrid> playedGrid)
-        //{
-        //    // Total gain for 6, 5 and 4 numbers
-        //    float sixNumbersGainJackpot = draw.Gain / 100f * 60f;
-        //    float fiveNumbersGainJackpot = draw.Gain / 100f * 20f;
-        //    float fourNumbersGainJackpot = draw.Gain / 100f * 20f;
-
-        //    // Get played grids by there right numbers count
-        //    IEnumerable<PlayedGrid> sixRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 6);
-        //    IEnumerable<PlayedGrid> fiveRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 5);
-        //    IEnumerable<PlayedGrid> fourRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 4);
-        //    IEnumerable<PlayedGrid> zeroTothreeRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers < 4);
-
-        //    // Calcul the gain for each gain range for each played grids
-        //    float singleGridGainSixNumbers = sixNumbersGainJackpot / (float)sixRightNumbersPgrid.Count();
-        //    float singleGridGainFiveNumbers = fiveNumbersGainJackpot / (float)fiveRightNumbersPgrid.Count();
-        //    float singleGridGainFourNumbers = fourNumbersGainJackpot / (float)fourRightNumbersPgrid.Count();
-
-        //    IEnumerable<PlayedGrid> allPlayedGrids = sixRightNumbersPgrid.Union(fiveRightNumbersPgrid).Union(fourRightNumbersPgrid).Union(zeroTothreeRightNumbersPgrid);
-
-        //    foreach (var gridPlayed in allPlayedGrids)
-        //    {
-        //        switch (gridPlayed.RightNumbers)
-        //        {
-        //            case 6: gridPlayed.GainEarned = singleGridGainSixNumbers;
-        //                break;
-        //            case 5: gridPlayed.GainEarned = singleGridGainFiveNumbers;
-        //                break;
-        //            case 4: gridPlayed.GainEarned = singleGridGainFourNumbers;
-        //                break;
-        //            default: gridPlayed.GainEarned = 0;
-        //                break;
-        //        }
-        //    }
-        //    await _unitOfWork.Complete();
-        //}
-        
     }
 }

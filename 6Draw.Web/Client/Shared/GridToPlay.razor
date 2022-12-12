@@ -17,15 +17,6 @@
         <button class="btn btn-secondary" onclick="ResetTheGrid()">RESET</button>
      </div>
 </section>
-<div>
-    @{
-        foreach (var item in ChoosenNumbers)
-        {
-            <label>@item</label>
-        }
-        <label>choosen numbers : @choosenNumbers @miaouw</label>
-    }
-</div>
 
 
 
@@ -35,8 +26,6 @@
     [Inject] public HttpClient HttpClient { get; set; }
 
     protected List<int> ChoosenNumbers { get; private set; } = new List<int>();
-    public DrawDTO? miaouw { get; set; }
-
     protected string choosenNumbers { get; set; }
 
 
