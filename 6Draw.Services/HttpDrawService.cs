@@ -85,14 +85,5 @@ namespace _6Draw.Services
             return default;
         }
 
-
-
-        //public async Task<bool> CreateDraw(DrawDTO drawDTO)
-        //{
-        //    Draw draw = new();
-        //    var jsonData = JsonSerializer.Serialize(draw);
-        //    await _httpClient.PostAsJsonAsync("CreateDraw", draw);
-
-        //}
     }
 }

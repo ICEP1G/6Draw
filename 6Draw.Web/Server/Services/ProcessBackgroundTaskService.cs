@@ -33,7 +33,6 @@ namespace _6Draw.Web.Server.Services
             }
             string numbers = string.Join<int>(',', drawNumbers);
             draw.Numbers = numbers;
-            //draw.Gain = draw.PlayerGrids.Count();
 
             await _unitOfWork.Complete();
 
@@ -83,6 +82,7 @@ namespace _6Draw.Web.Server.Services
 
             IEnumerable<PlayedGrid> allPlayedGrids = sixRightNumbersPgrid.Union(fiveRightNumbersPgrid).Union(fourRightNumbersPgrid).Union(zeroTothreeRightNumbersPgrid);
 
+            // Assign the gain for each played grid
             foreach (var gridPlayed in allPlayedGrids)
             {
                 switch (gridPlayed.RightNumbers)

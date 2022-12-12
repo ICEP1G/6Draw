@@ -5,6 +5,7 @@ using _6Draw.Web.Client.Pages;
 using _6Draw.Web.Shared;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.Extensions.DependencyInjection;
 using Newtonsoft.Json.Linq;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
@@ -15,8 +16,9 @@ namespace _6Draw.Web.Server.Services
     {
         // We need too create a IHubContext in order to inject our TimerHub into our constructor from a HostedService
         private readonly IHubContext<TimerHub> _timerHub;
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly ProcessBackgroundTaskService _processTask;
+        //private readonly IUnitOfWork _unitOfWork;
+        //private readonly ProcessBackgroundTaskService _processTask;
+        private readonly IServiceScopeFactory _serviceScopeFactory;
 
         private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(1));
 
@@ -25,18 +27,14 @@ namespace _6Draw.Web.Server.Services
 
         public CounterClockService(IHubContext<TimerHub> timerHub, IServiceScopeFactory serviceScopeFactory)
         {
+            _serviceScopeFactory = serviceScopeFactory;
             _timerHub = timerHub;
-            // Creating a ServiceScopeFactory to use our scope services into our singleton
-            IServiceScope scope = serviceScopeFactory.CreateScope();
-            _unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
-            _processTask = scope.ServiceProvider.GetRequiredService<ProcessBackgroundTaskService>();
-
 
             minTime = 5;
             secTime = 0;
         }
 
-        
+
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
             while (await _timer.WaitForNextTickAsync(stoppingToken) && !stoppingToken.IsCancellationRequested)
@@ -52,9 +50,14 @@ namespace _6Draw.Web.Server.Services
             {
                 if (minTime == 5)
                 {
-                    Draw newDraw = new Draw();
-                    _unitOfWork.Draws.Add(newDraw);
-                    await _unitOfWork.Complete();
+                    using (var scope = _serviceScopeFactory.CreateScope())
+                    {
+                        var unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+
+                        Draw newDraw = new Draw();
+                        unitOfWork.Draws.Add(newDraw);
+                        await unitOfWork.Complete();
+                    }
                 }
                 minTime = minTime - 1;
                 secTime = 59;
@@ -63,7 +66,13 @@ namespace _6Draw.Web.Server.Services
             {
                 if (minTime == 4 && secTime == 30)
                 {
-                    await _processTask.DrawAndAddNumbers();
+                    using (var scope = _serviceScopeFactory.CreateScope())
+                    {
+                        var unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+                        var processTask = scope.ServiceProvider.GetRequiredService<ProcessBackgroundTaskService>();
+
+                        await processTask.DrawAndAddNumbers();
+                    }
                 }
                 secTime = secTime - 1;
             }
