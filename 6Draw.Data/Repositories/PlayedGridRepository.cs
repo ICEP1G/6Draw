@@ -16,7 +16,12 @@ namespace _6Draw.Data.Repositories
 
         }
 
-
+        public async Task<PlayedGrid> GetByAccessCodeReloaded(Func<PlayedGrid, bool> predicate)
+        {
+            var playedGrid = Context.Set<PlayedGrid>().FirstOrDefault(predicate);
+            Context.Entry(playedGrid).Reload();
+            return playedGrid;
+        }
 
         public _6DrawDbContext _6DrawContext
         {

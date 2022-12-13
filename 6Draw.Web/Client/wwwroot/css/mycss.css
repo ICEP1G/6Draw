@@ -42,8 +42,6 @@ input[type="text"] {
     border: none;
 }
 
-
-
 /*--------General--------*/
 
 body {
@@ -777,6 +775,15 @@ input[type="text"] {
     margin: 0 3%;
     justify-content: space-between;
 }
+
+/*if*/
+.results-noresults {
+    color: #32373B;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center
+}
+/*if*/
 
 /*----*/
 

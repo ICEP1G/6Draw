@@ -21,6 +21,14 @@ namespace _6Draw.Data.Repositories
             return await Context.Set<Draw>().OrderByDescending(d => d.Id).FirstOrDefaultAsync();
         }
 
+        public async Task<Draw> GetLastDrawReloaded()
+        {
+            var draw = Context.Set<Draw>().OrderByDescending(d => d.Id).FirstOrDefaultAsync();
+            Context.Entry(draw).Reload();
+
+            return await draw;
+        }
+
 
         public _6DrawDbContext _6DrawContext
         {

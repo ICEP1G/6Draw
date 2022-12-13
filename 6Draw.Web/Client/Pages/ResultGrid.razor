@@ -6,9 +6,9 @@
     <div class="ctn-ResultGrid-Result-parent">
         <div class="results-Child-ctn">
             @{
-                if (DrawResults is null)
+                if (Draw.Numbers is null)
                 {
-                    <label>There are not available at this moment </label>   
+                    <label class="results-noresults">The results are not available at this moment, please retry soon</label>   
                 }
                 else
                 {
@@ -25,7 +25,7 @@
 </section>
 
 
-<Informer>Draw results from the @Draw.Date.ToShortDateString() at @Draw.Date.Hour:@Draw.Date.Second</Informer>
+<Informer>Draw results from the @Draw.Date.ToShortDateString() at @Draw.Date.ToString("HH"):@Draw.Date.ToString("MM")</Informer>
 
 
 <section class="ctn-ResultGrid-NumbersPlayed">

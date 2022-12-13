@@ -10,6 +10,10 @@ namespace _6Draw.Data.Repositories
 {
     public interface IPlayedGridRepository : IRepository<PlayedGrid>
     {
+
+        Task<PlayedGrid> GetByAccessCodeReloaded(Func<PlayedGrid, bool> predicate);
     }
+
+    
 
 }

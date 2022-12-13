@@ -27,7 +27,7 @@ namespace _6Draw.Services
         public async Task<PlayedGridDTO> GetPlayedGridByAccessCode(string accessCode)
         {
             var playedGrid = _unitOfWork.PlayedGrids.FindBy(p => p.AccessCode == accessCode);
-
+            
             PlayedGridDTO playedGridDTO = new()
             {
                 Id= playedGrid.Id,
