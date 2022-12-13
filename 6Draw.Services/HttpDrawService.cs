@@ -85,5 +85,20 @@ namespace _6Draw.Services
             return default;
         }
 
+
+
+        public async Task CreateDraw()
+        {
+            Draw draw = new();
+            _unitOfWork.Draws.Add(draw);
+            await _unitOfWork.Complete();
+        }
+
+        public async Task<Draw> GetLastDrawWithoutAPI()
+        {
+            var draw = await _unitOfWork.Draws.GetLastDraw();
+            return draw;
+        }
+
     }
 }

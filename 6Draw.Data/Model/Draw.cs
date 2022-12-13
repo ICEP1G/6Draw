@@ -21,6 +21,6 @@ namespace _6Draw.Data.Model
         public override string? Numbers { get; set; }
         public float Gain { get; set; }
         public DateTime Date { get; set; }
-        public List<PlayedGrid>? PlayerGrids { get; set; }
+        public List<PlayedGrid>? PlayerGrids { get; set; } = new List<PlayedGrid>();
     }
 }

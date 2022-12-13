@@ -5,7 +5,7 @@
 
 <div class="home-CheckDraw-ctn">
     <input type="text" placeholder="@PlaceHolder" class="home-CheckDraw-Input" @bind-value="AccessCode" @bind-value:event="oninput" >
-    <button class="btn-fusion btn-primary" @onclick="(() => VerifyCodeAndNavigate(AccessCode))">CHECK</button>
+    <button class="btn-fusion btn-primary-box" @onclick="(() => VerifyCodeAndNavigate(AccessCode))">CHECK</button>
     @*<label>@AccessCode</label>*@
     @*<button class="btn-fusion btn-primary" @onclick="() => Navigation.NavigateTo(ResultPage)">CHECK</button>*@
 </div>

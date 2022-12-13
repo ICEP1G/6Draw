@@ -45,7 +45,17 @@
 
 <section class="ctn-ResultGrid-GainEarned">
     <div class="ctn-ResultGrid-GainEarned-ctn" >
-        <h3 style="margin-bottom: 16px;">Congratulation !</h3>
+        @{
+            if (PlayedGrid.RightNumbers < 4)
+            {
+                <h3 style="margin-bottom: 16px;">We are sorry</h3>
+            }
+            else
+            {
+                <h3 style="margin-bottom: 16px;">Congratulation !</h3>
+            }
+        }
+        @*<h3 style="margin-bottom: 16px;">Congratulation !</h3>*@
         <h2 class="colorWhite" style="margin-bottom: 16px;" >The grid you've played contain <br> @PlayedGrid.RightNumbers numbers in this draw</h2>
         @{
             switch (PlayedGrid.RightNumbers)
@@ -103,5 +113,6 @@
 
         await base.OnInitializedAsync();
     }
+
 
 }

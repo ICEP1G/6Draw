@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace _6Draw.Data.Migrations
 {
-    public partial class Initial : Migration
+    public partial class Initialize : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -15,12 +15,8 @@ namespace _6Draw.Data.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    SelectedNumberOne = table.Column<int>(type: "int", nullable: true),
-                    SelectedNumberTwo = table.Column<int>(type: "int", nullable: true),
-                    SelectedNumberThree = table.Column<int>(type: "int", nullable: true),
-                    SelectedNumberFour = table.Column<int>(type: "int", nullable: true),
-                    SelectedNumberFive = table.Column<int>(type: "int", nullable: true),
-                    SelectedNumberSix = table.Column<int>(type: "int", nullable: true),
+                    Numbers = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: true),
+                    Gain = table.Column<float>(type: "real", nullable: false),
                     Date = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
@@ -34,13 +30,10 @@ namespace _6Draw.Data.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    SelectedNumberOne = table.Column<int>(type: "int", nullable: true),
-                    SelectedNumberTwo = table.Column<int>(type: "int", nullable: true),
-                    SelectedNumberThree = table.Column<int>(type: "int", nullable: true),
-                    SelectedNumberFour = table.Column<int>(type: "int", nullable: true),
-                    SelectedNumberFive = table.Column<int>(type: "int", nullable: true),
-                    SelectedNumberSix = table.Column<int>(type: "int", nullable: true),
-                    AccessCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Numbers = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: true),
+                    AccessCode = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
+                    RightNumbers = table.Column<int>(type: "int", nullable: true),
+                    GainEarned = table.Column<float>(type: "real", nullable: true),
                     DrawId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>

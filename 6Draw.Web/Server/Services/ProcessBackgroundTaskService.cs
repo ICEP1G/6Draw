@@ -1,16 +1,19 @@
 ﻿using _6Draw.Data;
 using _6Draw.Data.Model;
+using _6Draw.Services;
 
 namespace _6Draw.Web.Server.Services
 {
     public class ProcessBackgroundTaskService
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IDrawService _drawService;
 
 
-        public ProcessBackgroundTaskService(IUnitOfWork unitOfWork)
+        public ProcessBackgroundTaskService(IUnitOfWork unitOfWork, IDrawService drawService, _6DrawDbContext drawDbContext)
         {
             _unitOfWork = unitOfWork;
+            _drawService = drawService;
         }
 
 
@@ -66,12 +69,12 @@ namespace _6Draw.Web.Server.Services
         public async Task ShareTheGainBetweenPlayedGrid(Draw draw, IEnumerable<PlayedGrid> playedGrid)
         {
             // Total gain for 6, 5 and 4 numbers
-            float sixNumbersGainJackpot = draw.Gain / 100f * 60f;
+            float sixNumbersGainJackpot =  draw.Gain / 100f * 60f;
             float fiveNumbersGainJackpot = draw.Gain / 100f * 20f;
             float fourNumbersGainJackpot = draw.Gain / 100f * 20f;
 
             // Get played grids by there right numbers count
-            IEnumerable<PlayedGrid> sixRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 6);
+            IEnumerable<PlayedGrid> sixRightNumbersPgrid =  playedGrid.Where(p => p.RightNumbers == 6);
             IEnumerable<PlayedGrid> fiveRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 5);
             IEnumerable<PlayedGrid> fourRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 4);
             IEnumerable<PlayedGrid> zeroTothreeRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers < 4);

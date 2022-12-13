@@ -195,6 +195,30 @@ input[type="text"] {
         opacity: 1;
     }
 
+/*----*/
+
+.btn-primary-box {
+    position: relative;
+    background: linear-gradient(90deg, rgba(172,35,19,1) 0%, rgba(224,108,108,1) 100%);
+    color: #fff;
+    z-index: 6;
+}
+
+    .btn-primary-box::before {
+        width: 7.5rem;
+        height: 2.5rem;
+        position: absolute;
+        content: "";
+        background: linear-gradient(-90deg, rgba(172,35,19,1) 0%, rgba(224,108,108,1) 100%);
+        z-index: -1;
+        transition: opacity 0.2s linear;
+        opacity: 0;
+    }
+
+    .btn-primary-box:hover::before {
+        opacity: 1;
+    }
+
 /*--------Colors--------*/
 
 .colorAnthra {

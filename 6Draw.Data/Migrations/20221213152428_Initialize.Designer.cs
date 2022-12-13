@@ -12,8 +12,8 @@ using _6Draw.Data;
 namespace _6Draw.Data.Migrations
 {
     [DbContext(typeof(_6DrawDbContext))]
-    [Migration("20221123194724_Third-little_update")]
-    partial class Thirdlittle_update
+    [Migration("20221213152428_Initialize")]
+    partial class Initialize
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -35,8 +35,8 @@ namespace _6Draw.Data.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Gain")
-                        .HasColumnType("int");
+                    b.Property<float>("Gain")
+                        .HasColumnType("real");
 
                     b.Property<string>("Numbers")
                         .HasMaxLength(30)
@@ -63,9 +63,15 @@ namespace _6Draw.Data.Migrations
                     b.Property<int>("DrawId")
                         .HasColumnType("int");
 
+                    b.Property<float?>("GainEarned")
+                        .HasColumnType("real");
+
                     b.Property<string>("Numbers")
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
+
+                    b.Property<int?>("RightNumbers")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
