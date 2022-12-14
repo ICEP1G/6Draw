@@ -1,9 +1,44 @@
 ﻿@page "/"
+@using _6Draw.Web.Shared
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
 
-Welcome to your new app.
+<section class="ctn-Home-Clock"><CounterClock></CounterClock></section>
 
-<SurveyPrompt Title="How is Blazor working for you?" />
+<Informer>Remaining time before next draw</Informer>
+
+<section class="ctn-Home-GetYourGrid">
+    <div class="home-GYG-ctn-text">
+        <h3>GET YOUR GRID</h3>
+        <h2 class="colorAnthra">Participate now and <br> maybe gain something <br> who will change your life</h2>
+        <h4 class="colorLightGrey">Select your six numbers in a grid of 49 and get started <br> for a new game changing.</h4>
+        <a id="@PlayGrid" class="btn btn-primary-box" style="margin-top: 32px" @onclick="() => Navigation.NavigateTo(PlayGrid)">PLAY</a>
+    </div>
+    <img src="Icons/PlayedGrid2Gradiant2.png" alt="image of a grid to play" style="width: min(100%, 280px); margin: 5% 0;">
+</section>
+
+<section class="ctn-Home-CheckYourResults">
+    <img src="Icons/ResultDrawHolesGradiant.png" alt="image of a magnifier looking to the result of a draw" style="width: min(100%, 280px); margin: 5% 0">
+    <div class="home-CYR-ctn-text">
+        <h3>CHECK YOUR RESULTS</h3>
+        <h2 class="colorWhite">Access the results and <br> see if you're the lucky one <br> who won't need to work again</h2>
+        <h4 class="colorLightLightGrey">Enter the code you've previously received in order to access <br> the results.</h4>
+        <div class="ctn-home-CheckDraw">
+            <AccessCodeBox />
+        </div>
+    </div>
+</section>
+
+
+
+@code {
+
+    [Inject] public HttpClient HttpClient { get; set; }
+    [Inject] public NavigationManager Navigation { get; set; }
+
+    protected string PlayGrid { get; private set; } = "PlayGrid";
+
+
+
+    }

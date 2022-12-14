@@ -1,0 +1,27 @@
+﻿
+
+<section class="ctn-Informer">
+    <div class="InformerShape">
+        <div class="Informer">
+            <label class="InformerText" id="InformerContent">@ChildContent</label>
+        </div>
+    </div>
+</section>
+
+
+@code {
+
+    [Inject] public IJSRuntime JSRuntime { get; set; }
+
+    [Parameter] public RenderFragment ChildContent { get; set; }
+
+    //protected override async Task OnAfterRenderAsync(bool firstRender)
+    //{
+    //    Title = await JSRuntime.InvokeAsync<string>("getTitle");
+    //    await base.OnAfterRenderAsync(firstRender);
+    //}
+
+
+
+}
+

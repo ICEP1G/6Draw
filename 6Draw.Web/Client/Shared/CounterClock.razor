@@ -1,0 +1,54 @@
+﻿@using Microsoft.AspNetCore.SignalR.Client;
+
+
+<div class="ctn-clock-parent" style="">
+    <div class="ctn-clock-child">
+        <label class="lbl-clock-text">@MinTime</label>
+    </div>
+    <label class="lbl-clock-doublepoint">:</label>
+    <div class="ctn-clock-child">
+        <label class="lbl-clock-text">@SecTime</label>
+    </div>
+</div>
+
+@code {
+    private HubConnection? hubConnection;
+
+    [Inject] public NavigationManager navigationManager { get; set; }
+    [Inject] public IJSRuntime JsRuntime { get; set; }
+
+    protected string? MinTime { get; set; }
+    protected string? SecTime { get; set; }
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Connect to the SignalR Hub
+        hubConnection = new HubConnectionBuilder()
+            .WithUrl(navigationManager.ToAbsoluteUri("/timerHub"))
+            .Build();
+        
+        // Subscribe to "UpdateTimer" to receive the updated value from the timer by Push Notifications
+        hubConnection.On<int, int>("UpdateTimer", (minTime, secTime) =>
+        {
+            string min = minTime.ToString();
+            string sec = secTime.ToString();
+            if (minTime < 10)
+            {
+                min = "0" + min;
+            }
+            if(secTime < 10)
+            {
+                sec = "0" + sec;
+            }     
+            MinTime = min;
+            SecTime = sec;
+            StateHasChanged();
+        });
+        await hubConnection.StartAsync();
+
+        await base.OnInitializedAsync();
+    }
+
+
+}

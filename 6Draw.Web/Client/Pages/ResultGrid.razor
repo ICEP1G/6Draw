@@ -1,0 +1,154 @@
+﻿@page "/ResultGrid/{AccessCode}"
+@using _6Draw.Web.Shared
+
+
+<PageTitle>ResultGrid</PageTitle>
+
+
+<section class="ctn-ResultGrid-Result">
+    <div class="ctn-ResultGrid-Result-parent">
+        <div class="results-Child-ctn">
+            @{
+                if (Draw.Numbers is null)
+                {
+                    <label class="results-noresults">The results are not available at this moment, please retry soon</label>   
+                }
+                else
+                {
+                    foreach (var result in DrawResults)
+                    {
+                        <figure class="ball"><div class="ball-number-@i">@result</div></figure>
+                        i++;
+                    }
+                }   
+            }
+        </div>
+        <div class="result-Child-Line"></div>
+    </div>
+</section>
+
+@{
+    if (Draw.Numbers is null)
+    {
+        <Informer></Informer>
+    }
+    else
+    {
+        <Informer>Draw results from the @Draw.Date.ToShortDateString() at @Draw.Date.ToString("HH"):@Draw.Date.ToString("MM")</Informer>
+    }
+}
+
+
+
+<section class="ctn-ResultGrid-NumbersPlayed">
+    <div class="ctn-NumbersPlayed" >
+        @{
+            if (Draw.Numbers is null)
+            {
+                    
+            }
+            else
+            {
+                <h2 class="colorAnthra" style="margin-bottom: 12px !important">Your played numbers for this draw</h2>
+                <div class="ctn-numbersPlayed-ctn" style="width: 100%">
+                @{
+                    foreach (var number in PlayedGridNumbers)
+                    {
+                        <label class="result-number" >@number</label>
+                    }
+                }
+                </div>
+            }
+        
+        }
+    </div>
+</section>
+
+
+<section class="ctn-ResultGrid-GainEarned">
+    <div class="ctn-ResultGrid-GainEarned-ctn" >
+        @{
+            if (Draw.Numbers is null)
+            {
+                    
+            }
+            else if (PlayedGrid.RightNumbers < 4)
+            {
+                <h3 style="margin-bottom: 16px;">We are sorry</h3>
+            }
+            else
+            {
+                <h3 style="margin-bottom: 16px;">Congratulation !</h3>
+            }
+        }
+        
+        @{
+            if (Draw.Numbers is null)
+            {
+                    
+            }
+            else
+            {
+                <h2 class="colorWhite" style="margin-bottom: 16px;">The grid you've played contain <br> @PlayedGrid.RightNumbers numbers in this draw</h2>
+                switch (PlayedGrid.RightNumbers)
+                {
+                    case 6:
+                        <h4 class="colorLightLightGrey" style="margin-bottom:12px">The gain for 6 right numbers is 60% of the jackpot and is shared <br> between all participants who have 6 right numbers</h4>
+                        break;
+                    case 5:
+                        <h4 class="colorLightLightGrey" style="margin-bottom:12px">The gain for 5 right numbers is 20% of the jackpot and is shared <br> between all participants who have 5 right numbers</h4>
+                        break;
+                    case 4:
+                        <h4 class="colorLightLightGrey" style="margin-bottom:12px">The gain for 4 right numbers is 20% of the jackpot and is shared <br> between all participants who have 4 right numbers</h4>
+                        break;
+                    default:
+                        <h4 class="colorLightLightGrey" style="margin-bottom:12px">You don't win any gain below 4 right numbers selected <br> You can retry for a new draw</h4>
+                        break;
+                }
+
+                <div class="ctn-Info-Gain">
+                    <div class="ctn-Info-Gain-Element">
+                        <label class="lbl-ActualGain">ACTUAL GAIN</label>
+                        <label class="lbl-Gain">@PlayedGrid.GainEarned €</label>
+                    </div>
+                </div>
+            }
+            
+        }
+        
+    </div>
+</section>
+
+
+@code {
+    [Inject] public NavigationManager Navigation { get; set; }
+    [Inject] public HttpClient HttpClient { get; set; }
+
+    [Parameter]
+    public string? AccessCode { get; set; }
+
+    public string[] PlayedGridNumbers { get; set; } = new string[] {};
+    public string[] DrawResults { get; set; } = new string[] {};
+    protected DrawDTO? Draw { get; set; } = new();
+    protected PlayedGridDTO? PlayedGrid { get; set; } = new();
+
+    protected int i { get; private set; } = 1;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        var draw = await HttpClient.GetFromJsonAsync<DrawDTO>($"api/draw/GetByAccessCode/{AccessCode}");
+        Draw = draw;
+        DrawResults = draw.Numbers.Split(',');
+
+        var playedGrid = await HttpClient.GetFromJsonAsync<PlayedGridDTO>($"api/playedgrid/GetByAccessCode/{AccessCode}");
+        PlayedGrid = playedGrid;
+        PlayedGridNumbers = playedGrid.Numbers.Split(',');
+
+        PlayedGrid.RightNumbers = playedGrid.RightNumbers;
+
+        await base.OnInitializedAsync();
+    }
+
+
+}

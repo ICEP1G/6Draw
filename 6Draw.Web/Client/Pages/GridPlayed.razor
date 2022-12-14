@@ -1,0 +1,114 @@
+﻿@page "/GridPlayed/{AccessCode}"
+@using Microsoft.AspNetCore.SignalR.Client;
+@using _6Draw.Web.Shared
+
+
+<PageTitle>GridPlayed</PageTitle>
+
+<section class="ctn-numbersPlayed">
+    <div class="ctn-numbersPlayed-ctn">
+        @{
+            foreach (var number in PlayedNumbers)
+            {
+                <label class="result-number" >@number</label>
+            }
+        }
+    </div>
+</section>
+
+<Informer>Your played numbers for this draw</Informer>
+
+<section class="ctn-YourCode">
+    <div class="ctn-YourCode-ctnGeneral">
+        <label class="thankYou" >Thank you for your participation !</label>
+        <div class="ctn-Code">
+            <label class="lbl-YourCode">Your code :</label>
+            <label class="lbl-Code">@AccessCode</label>
+        </div>
+        <h4 class="colorLightLightGrey">You can check the draw results when the timer is down or you <br> can return on the main page by clicking on the RETURN button bellow</h4>
+        <button class="btn btn-secondary-onDark" @onclick="() => Navigation.NavigateTo(ReturnHome)" >RETURN</button>
+    </div>
+</section>
+
+<section class="ctn-RemainingTime">
+    <div class="ctn-RmainingClock">
+        <h2 class="colorAnthra" style="width: 70%; margin-bottom: 0 !important">Remaining time until you can <br> consult the results for this draw :</h2>
+        <div class="ctn-GridPlayed-Clock-ctn">
+            <div class="ctn-clock-parent" style="width: 80% !important; height: 56% !important">
+                <div class="ctn-clock-child">
+                    <label class="lbl-clock-text" style="font-size: 4rem">@MinTime</label>
+                </div>
+                <label class="lbl-clock-doublepoint">:</label>
+                <div class="ctn-clock-child">
+                    <label class="lbl-clock-text" style="font-size: 4rem">@SecTime</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ctn-PlayedGrid-CheckResult-ctn">
+        <h3 style="margin: 0">Enter your code to check the result</h3>
+        <AccessCodeBox/>
+    </div>
+
+</section>
+
+
+@code {
+    [Inject] public NavigationManager Navigation { get; set; }
+    [Inject] public HttpClient HttpClient { get; set; }
+
+    [Parameter]
+    public string? AccessCode { get; set; }
+
+    private HubConnection? hubConnection;
+    public string[] PlayedNumbers { get; set; } = new string[] {};
+    protected string ReturnHome { get; private set; } = "/";
+
+    protected string? MinTime { get; set; }
+    protected string? SecTime { get; set; }
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        var playedGridDTO = await HttpClient.GetFromJsonAsync<PlayedGridDTO>($"api/playedgrid/GetByAccessCode/{AccessCode}");
+        PlayedNumbers = playedGridDTO.Numbers.Split(',');
+
+        // Connect to the SignalR Hub
+        hubConnection = new HubConnectionBuilder()
+            .WithUrl(Navigation.ToAbsoluteUri("/timerHub"))
+            .Build();
+
+        // Subscribe to "UpdateTimer" to receive the updated value from the timer by Push Notifications
+        hubConnection.On<int, int>("UpdateTimer", (minTime, secTime) =>
+        {
+            string min = minTime.ToString();
+            string sec = secTime.ToString();
+            if (minTime < 10)
+            {
+                min = "0" + min;
+            }
+            if (secTime < 10)
+            {
+                sec = "0" + sec;
+            }
+            MinTime = min;
+            SecTime = sec;
+            StateHasChanged();
+
+            // Stop the timer to 0 when the actual draw is drawed
+            if (minTime == 0 && secTime == 0)
+            {
+                hubConnection.StopAsync();
+            }
+
+            
+        });
+        await hubConnection.StartAsync();
+
+        await base.OnInitializedAsync();
+    }
+
+    
+
+}
