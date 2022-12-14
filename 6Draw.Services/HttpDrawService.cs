@@ -49,8 +49,8 @@ namespace _6Draw.Services
 
         public async Task<DrawDTO> GetDrawByAccessCode(string accessCode)
         {
-            var playedGird = _unitOfWork.PlayedGrids.FindBy(p => p.AccessCode == accessCode);
-            var draw = _unitOfWork.Draws.FindBy(d => d.Id == playedGird.DrawId);
+            PlayedGrid? playedGird = _unitOfWork.PlayedGrids.FindBy(p => p.AccessCode == accessCode);
+            Draw? draw = _unitOfWork.Draws.FindBy(d => d.Id == playedGird.DrawId);
 
             if (draw != null)
             {
@@ -83,21 +83,6 @@ namespace _6Draw.Services
                 return drawDTO;
             }
             return default;
-        }
-
-
-
-        public async Task CreateDraw()
-        {
-            Draw draw = new();
-            _unitOfWork.Draws.Add(draw);
-            await _unitOfWork.Complete();
-        }
-
-        public async Task<Draw> GetLastDrawWithoutAPI()
-        {
-            var draw = await _unitOfWork.Draws.GetLastDraw();
-            return draw;
         }
 
     }

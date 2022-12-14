@@ -61,11 +61,11 @@
         // Subscribe to "UpdateTimer" to receive the updated value from the timer by Push Notifications
         hubConnection.On<int, int>("UpdateTimer", async (minTime, secTime) =>
         {
-            if (minTime == 4 && secTime == 54)
+            if (minTime == 0)
             {
                 await JsRuntime.InvokeVoidAsync("DisablePlayButtonWhenTimerIsAtOneMin");
             }
-            if (minTime == 4 && secTime == 50)
+            if (minTime == 5 && secTime == 00)
             {
                 await JsRuntime.InvokeVoidAsync("EnablePlayButtonWhenTimerIsAtOneMin");
             }
@@ -76,9 +76,6 @@
 
         await base.OnInitializedAsync();
     }
-
-
-
 
 
 

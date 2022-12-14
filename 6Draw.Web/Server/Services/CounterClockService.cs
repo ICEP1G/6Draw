@@ -64,7 +64,7 @@ namespace _6Draw.Web.Server.Services
             }
             else if (secTime != 0)
             {
-                if (minTime == 4 && secTime == 30)
+                if (minTime == 0 && secTime == 59)
                 {
                     // ***
                     using (var scope = _serviceScopeFactory.CreateScope())
@@ -79,7 +79,6 @@ namespace _6Draw.Web.Server.Services
             }
             else if(minTime == 0 && secTime == 0)
             {
-                //await DrawAndAddNumbers();
                 minTime = 5;
                 secTime = 0;
             }

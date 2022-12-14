@@ -2,6 +2,9 @@
 @using _6Draw.Web.Shared
 
 
+<PageTitle>ResultGrid</PageTitle>
+
+
 <section class="ctn-ResultGrid-Result">
     <div class="ctn-ResultGrid-Result-parent">
         <div class="results-Child-ctn">
@@ -24,21 +27,40 @@
     </div>
 </section>
 
+@{
+    if (Draw.Numbers is null)
+    {
+        <Informer></Informer>
+    }
+    else
+    {
+        <Informer>Draw results from the @Draw.Date.ToShortDateString() at @Draw.Date.ToString("HH"):@Draw.Date.ToString("MM")</Informer>
+    }
+}
 
-<Informer>Draw results from the @Draw.Date.ToShortDateString() at @Draw.Date.ToString("HH"):@Draw.Date.ToString("MM")</Informer>
 
 
 <section class="ctn-ResultGrid-NumbersPlayed">
     <div class="ctn-NumbersPlayed" >
-        <h2 class="colorAnthra" style="margin-bottom: 12px !important">Your played numbers for this draw</h2>
-        <div class="ctn-numbersPlayed-ctn" style="width: 100%">
-            @{
-                foreach (var number in PlayedGridNumbers)
-                {
-                    <label class="result-number" >@number</label>
-                }
+        @{
+            if (Draw.Numbers is null)
+            {
+                    
             }
-        </div>
+            else
+            {
+                <h2 class="colorAnthra" style="margin-bottom: 12px !important">Your played numbers for this draw</h2>
+                <div class="ctn-numbersPlayed-ctn" style="width: 100%">
+                @{
+                    foreach (var number in PlayedGridNumbers)
+                    {
+                        <label class="result-number" >@number</label>
+                    }
+                }
+                </div>
+            }
+        
+        }
     </div>
 </section>
 
@@ -46,7 +68,11 @@
 <section class="ctn-ResultGrid-GainEarned">
     <div class="ctn-ResultGrid-GainEarned-ctn" >
         @{
-            if (PlayedGrid.RightNumbers < 4)
+            if (Draw.Numbers is null)
+            {
+                    
+            }
+            else if (PlayedGrid.RightNumbers < 4)
             {
                 <h3 style="margin-bottom: 16px;">We are sorry</h3>
             }
@@ -55,34 +81,43 @@
                 <h3 style="margin-bottom: 16px;">Congratulation !</h3>
             }
         }
-        @*<h3 style="margin-bottom: 16px;">Congratulation !</h3>*@
-        <h2 class="colorWhite" style="margin-bottom: 16px;" >The grid you've played contain <br> @PlayedGrid.RightNumbers numbers in this draw</h2>
+        
         @{
-            switch (PlayedGrid.RightNumbers)
+            if (Draw.Numbers is null)
             {
-                case 6:
-                    <h4 class="colorLightLightGrey" style="margin-bottom:12px">The gain for 6 right numbers is 60% of the jackpot and is shared <br> between all participants who have 6 right numbers</h4>
-                    break;
-                case 5:
-                    <h4 class="colorLightLightGrey" style="margin-bottom:12px">The gain for 5 right numbers is 20% of the jackpot and is shared <br> between all participants who have 5 right numbers</h4>
-                    break;
-                case 4:
-                    <h4 class="colorLightLightGrey" style="margin-bottom:12px">The gain for 4 right numbers is 20% of the jackpot and is shared <br> between all participants who have 4 right numbers</h4>
-                    break;
-                default:
-                    <h4 class="colorLightLightGrey" style="margin-bottom:12px">You don't win any gain below 4 right numbers selected <br> You can retry for a new draw</h4>
-                    break;
+                    
             }
+            else
+            {
+                <h2 class="colorWhite" style="margin-bottom: 16px;">The grid you've played contain <br> @PlayedGrid.RightNumbers numbers in this draw</h2>
+                switch (PlayedGrid.RightNumbers)
+                {
+                    case 6:
+                        <h4 class="colorLightLightGrey" style="margin-bottom:12px">The gain for 6 right numbers is 60% of the jackpot and is shared <br> between all participants who have 6 right numbers</h4>
+                        break;
+                    case 5:
+                        <h4 class="colorLightLightGrey" style="margin-bottom:12px">The gain for 5 right numbers is 20% of the jackpot and is shared <br> between all participants who have 5 right numbers</h4>
+                        break;
+                    case 4:
+                        <h4 class="colorLightLightGrey" style="margin-bottom:12px">The gain for 4 right numbers is 20% of the jackpot and is shared <br> between all participants who have 4 right numbers</h4>
+                        break;
+                    default:
+                        <h4 class="colorLightLightGrey" style="margin-bottom:12px">You don't win any gain below 4 right numbers selected <br> You can retry for a new draw</h4>
+                        break;
+                }
+
+                <div class="ctn-Info-Gain">
+                    <div class="ctn-Info-Gain-Element">
+                        <label class="lbl-ActualGain">ACTUAL GAIN</label>
+                        <label class="lbl-Gain">@PlayedGrid.GainEarned €</label>
+                    </div>
+                </div>
+            }
+            
         }
-        <div class="ctn-Info-Gain">
-            <div class="ctn-Info-Gain-Element">
-                <label class="lbl-ActualGain">ACTUAL GAIN</label>
-                <label class="lbl-Gain">@PlayedGrid.GainEarned €</label>
-            </div>
-        </div>
+        
     </div>
 </section>
-
 
 
 @code {

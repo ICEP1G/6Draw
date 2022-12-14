@@ -22,22 +22,24 @@ namespace _6Draw.Web.Server.Services
         {
             var draw = await _unitOfWork.Draws.GetLastDraw();
 
-            int[] drawNumbers = new int[6];
-            Random random = new();
+            //int[] drawNumbers = new int[6];
+            //Random random = new();
 
-            // Assign the numbers to the draw excluding the duplicated numbers
-            for (int i = 0; i < 6; i++)
-            {
-                int RandomNumber;
-                do
-                {
-                    RandomNumber = random.Next(1, 49);
-                } while (drawNumbers.Contains(RandomNumber));
-                drawNumbers[i] = RandomNumber;
+            //// Assign the numbers to the draw excluding the duplicated numbers
+            //for (int i = 0; i < 6; i++)
+            //{
+            //    int RandomNumber;
+            //    do
+            //    {
+            //        RandomNumber = random.Next(1, 49);
+            //    } while (drawNumbers.Contains(RandomNumber));
+            //    drawNumbers[i] = RandomNumber;
 
-            }
-            string numbers = string.Join<int>(',', drawNumbers);
-            draw.Numbers = numbers;
+            //}
+
+            draw.Numbers = "1,2,3,4,5,6";
+            //string numbers = string.Join<int>(',', drawNumbers);
+            //draw.Numbers = numbers;
             await _unitOfWork.Complete();
 
             await CheckForRightNumbers(draw);
@@ -81,8 +83,13 @@ namespace _6Draw.Web.Server.Services
 
             // Calcul the gain for each gain range for each played grids
             float singleGridGainSixNumbers = sixNumbersGainJackpot / (float)sixRightNumbersPgrid.Count();
+            float singleGridGainSixNumberRounded = (float)Math.Round(singleGridGainSixNumbers,2);
+
             float singleGridGainFiveNumbers = fiveNumbersGainJackpot / (float)fiveRightNumbersPgrid.Count();
+            float singleGridGainFiveNumberRounded = (float)Math.Round(singleGridGainFiveNumbers, 2);
+
             float singleGridGainFourNumbers = fourNumbersGainJackpot / (float)fourRightNumbersPgrid.Count();
+            float singleGridGainFourNumberRounded = (float)Math.Round(singleGridGainFourNumbers, 2);
 
             IEnumerable<PlayedGrid> allPlayedGrids = sixRightNumbersPgrid.Union(fiveRightNumbersPgrid).Union(fourRightNumbersPgrid).Union(zeroTothreeRightNumbersPgrid);
 
@@ -92,16 +99,16 @@ namespace _6Draw.Web.Server.Services
                 switch (gridPlayed.RightNumbers)
                 {
                     case 6:
-                        gridPlayed.GainEarned = singleGridGainSixNumbers;
+                        gridPlayed.GainEarned = singleGridGainSixNumberRounded;
                         break;
                     case 5:
-                        gridPlayed.GainEarned = singleGridGainFiveNumbers;
+                        gridPlayed.GainEarned = singleGridGainFiveNumberRounded;
                         break;
                     case 4:
-                        gridPlayed.GainEarned = singleGridGainFourNumbers;
+                        gridPlayed.GainEarned = singleGridGainFourNumberRounded;
                         break;
                     default:
-                        gridPlayed.GainEarned = 0;
+                        gridPlayed.GainEarned = 0f;
                         break;
                 }
             }

@@ -29,10 +29,5 @@ namespace _6Draw.Services
         /// </summary>
         /// <returns></returns>
         public Task<DrawDTO> GetTheLastDraw();
-
-
-        public Task CreateDraw();
-
-        public Task<Draw> GetLastDrawWithoutAPI();
     }
 }

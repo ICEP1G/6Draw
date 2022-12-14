@@ -48,6 +48,7 @@
         var draw = await HttpClient.GetFromJsonAsync<DrawDTO>("api/draw/GetLastDraw");
         Draw = draw;
 
+
         await base.OnInitializedAsync();
     }
 
