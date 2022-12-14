@@ -30,6 +30,7 @@ namespace _6Draw.Data.Repositories
         }
 
 
+
         public _6DrawDbContext _6DrawContext
         {
             get { return Context as _6DrawDbContext; }

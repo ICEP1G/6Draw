@@ -461,6 +461,13 @@ input[type="text"] {
     background: linear-gradient(90deg, rgba(172,35,19,1) 0%, rgba(224,108,108,1) 100%);
     box-shadow: 0 2px 4px 0 rgb(0 0 0 / 40%);
     z-index: 5;
+    color: #fff;
+    font-size: 28px;
+    font-weight: 500;
+    z-index: 6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 /*--------------*/
@@ -480,9 +487,9 @@ input[type="text"] {
 }
 
 /*--------------*/
-
 .ctn-Info {
-    height: 270px;
+    /*height: 270px;*/
+    height: 290px;
     background-color: #32373B;
     padding: 0 5%;
 }
@@ -621,7 +628,8 @@ input[type="text"] {
 
 
 .ctn-numbersPlayed {
-    height: 263px;
+    /*height: 263px;*/
+    height: 16.5rem;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -629,7 +637,8 @@ input[type="text"] {
 
 .ctn-numbersPlayed-ctn {
     width: 80%;
-    height: 124px;
+    /*height: 124px;*/
+    height: 7.75rem;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -637,17 +646,20 @@ input[type="text"] {
 }
 
 .result-number {
-    width: 13.5%;
+    /*width: 13.5%;*/
+    width: 6rem;
     height: 100%;
     background: linear-gradient(180deg, rgba(172,35,19,1) 0%, rgba(224,108,108,1) 100%);
     display: flex;
     justify-content: center;
     align-items: center;
     color: #fff;
-    font-size: 4em;
+    font-size: 4rem;
     font-family: 'Roboto Condensed';
     font-weight: 600;
     box-shadow: 2px 2px 4px 0 rgb(0 0 0/ 60%);
+    margin-left: 0.2rem;
+    margin-right: 0.2rem;
 }
 
 /*--------------*/

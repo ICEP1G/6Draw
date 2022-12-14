@@ -1,10 +1,11 @@
 ﻿@using System.Text.Json;
+@using Microsoft.AspNetCore.SignalR.Client;
 @using Newtonsoft.Json;
 @using _6Draw.Services;
 @using _6Draw.Web.Shared;
 
 
-<section class="ctn-GridToPlay">
+<section id="grid" class="ctn-GridToPlay">
     @{for (int i = 1; i <= 49; i++)
     {
         <input type="checkbox" name="gridCheckBox" value="@i" hidden onclick="GetCheckBoxState(this)" class="frameCheckBox" id="@i"><label class="frameNumber" for="@i">@i</label>
@@ -14,8 +15,8 @@
 <section class="ctn-PlayReset">
     <div class="ctn-PlayReset-ctn">
         <button class="btn btn-primary" id="playButton" disabled @onclick="ValidateAndNavigate">PLAY</button>
-        <button class="btn btn-secondary" onclick="ResetTheGrid()">RESET</button>
-     </div>
+        <button class="btn btn-secondary" id="resetButton" onclick="ResetTheGrid()">RESET</button>
+    </div>
 </section>
 
 
@@ -25,9 +26,10 @@
     [Inject] public IJSRuntime JsRuntime { get; set; }
     [Inject] public HttpClient HttpClient { get; set; }
 
+    private HubConnection? hubConnection;
+
     protected List<int> ChoosenNumbers { get; private set; } = new List<int>();
     protected string choosenNumbers { get; set; }
-
 
     // Send the numbers played to the API and go to the GridPlayed page if the result is OK
     public async Task ValidateAndNavigate()
@@ -47,6 +49,37 @@
             }
         }
     }
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Connect to the SignalR Hub
+        hubConnection = new HubConnectionBuilder()
+            .WithUrl(Navigation.ToAbsoluteUri("/timerHub"))
+            .Build();
+
+        // Subscribe to "UpdateTimer" to receive the updated value from the timer by Push Notifications
+        hubConnection.On<int, int>("UpdateTimer", async (minTime, secTime) =>
+        {
+            if (minTime == 4 && secTime == 54)
+            {
+                await JsRuntime.InvokeVoidAsync("DisablePlayButtonWhenTimerIsAtOneMin");
+            }
+            if (minTime == 4 && secTime == 50)
+            {
+                await JsRuntime.InvokeVoidAsync("EnablePlayButtonWhenTimerIsAtOneMin");
+            }
+            await JsRuntime.InvokeVoidAsync("PassTimerToJavaScript", minTime, secTime);
+
+        });
+        await hubConnection.StartAsync();
+
+        await base.OnInitializedAsync();
+    }
+
+
+
+
 
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

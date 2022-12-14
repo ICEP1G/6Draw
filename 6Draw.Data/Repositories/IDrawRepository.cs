@@ -11,5 +11,6 @@ namespace _6Draw.Data.Repositories
     {
         Task<Draw> GetLastDraw();
         Task<Draw> GetLastDrawReloaded();
+
     }
 }
