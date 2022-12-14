@@ -18,7 +18,7 @@ namespace _6Draw.Data.Repositories
 
         public async Task<Draw> GetLastDraw()
         {
-            return await Context.Set<Draw>().OrderByDescending(d => d.Id).FirstOrDefaultAsync();
+            return await Context.Set<Draw>().Include(d => d.PlayerGrids).OrderByDescending(d => d.Id).FirstOrDefaultAsync();
         }
 
         public async Task<Draw> GetLastDrawReloaded()

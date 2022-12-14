@@ -47,13 +47,13 @@ namespace _6Draw.Web.Server.Services
         // Define the numbers of valid numbers between all played grid for one draw
         public async Task CheckForRightNumbers(Draw draw)
         {
-            var playedGrids = _unitOfWork.PlayedGrids.Find(p => p.DrawId == draw.Id);
+            //var playedGrids = _unitOfWork.PlayedGrids.Find(p => p.DrawId == draw.Id);
 
             int[] drawedNumbersTab = Array.ConvertAll(draw.Numbers.Split(','), int.Parse);
             IEnumerable<int> rightNumbers;
 
             // Loop between the played grids and compare the played numbers with those from the draw
-            foreach (var playedGrid in playedGrids)
+            foreach (var playedGrid in draw.PlayerGrids)
             {
                 int[] playedNumberTab = Array.ConvertAll(playedGrid.Numbers.Split(','), int.Parse);
                 rightNumbers = playedNumberTab.Intersect(drawedNumbersTab);
@@ -61,12 +61,12 @@ namespace _6Draw.Web.Server.Services
                 playedGrid.RightNumbers = rightNumbers.Count();
             }
             await _unitOfWork.Complete();
-            await ShareTheGainBetweenPlayedGrid(draw, playedGrids);
+            await ShareTheGainBetweenPlayedGrid(draw);
         }
 
 
         // Share the gain between all grid played
-        public async Task ShareTheGainBetweenPlayedGrid(Draw draw, IEnumerable<PlayedGrid> playedGrid)
+        public async Task ShareTheGainBetweenPlayedGrid(Draw draw)
         {
             // Total gain for 6, 5 and 4 numbers
             float sixNumbersGainJackpot = draw.Gain / 100f * 60f;
@@ -74,10 +74,10 @@ namespace _6Draw.Web.Server.Services
             float fourNumbersGainJackpot = draw.Gain / 100f * 20f;
 
             // Get played grids by there right numbers count
-            IEnumerable<PlayedGrid> sixRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 6);
-            IEnumerable<PlayedGrid> fiveRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 5);
-            IEnumerable<PlayedGrid> fourRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers == 4);
-            IEnumerable<PlayedGrid> zeroTothreeRightNumbersPgrid = playedGrid.Where(p => p.RightNumbers < 4);
+            IEnumerable<PlayedGrid> sixRightNumbersPgrid = draw.PlayerGrids.Where(p => p.RightNumbers == 6);
+            IEnumerable<PlayedGrid> fiveRightNumbersPgrid = draw.PlayerGrids.Where(p => p.RightNumbers == 5);
+            IEnumerable<PlayedGrid> fourRightNumbersPgrid = draw.PlayerGrids.Where(p => p.RightNumbers == 4);
+            IEnumerable<PlayedGrid> zeroTothreeRightNumbersPgrid = draw.PlayerGrids.Where(p => p.RightNumbers < 4);
 
             // Calcul the gain for each gain range for each played grids
             float singleGridGainSixNumbers = sixNumbersGainJackpot / (float)sixRightNumbersPgrid.Count();
