@@ -142,6 +142,7 @@
         DrawResults = draw.Numbers.Split(',');
 
         var playedGrid = await HttpClient.GetFromJsonAsync<PlayedGridDTO>($"api/playedgrid/GetByAccessCode/{AccessCode}");
+        PlayedGrid = playedGrid;
         PlayedGridNumbers = playedGrid.Numbers.Split(',');
 
         PlayedGrid.RightNumbers = playedGrid.RightNumbers;

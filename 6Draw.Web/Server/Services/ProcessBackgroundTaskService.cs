@@ -22,24 +22,22 @@ namespace _6Draw.Web.Server.Services
         {
             var draw = await _unitOfWork.Draws.GetLastDraw();
 
-            //int[] drawNumbers = new int[6];
-            //Random random = new();
+            int[] drawNumbers = new int[6];
+            Random random = new();
 
-            //// Assign the numbers to the draw excluding the duplicated numbers
-            //for (int i = 0; i < 6; i++)
-            //{
-            //    int RandomNumber;
-            //    do
-            //    {
-            //        RandomNumber = random.Next(1, 49);
-            //    } while (drawNumbers.Contains(RandomNumber));
-            //    drawNumbers[i] = RandomNumber;
+            // Assign the numbers to the draw excluding the duplicated numbers
+            for (int i = 0; i < 6; i++)
+            {
+                int RandomNumber;
+                do
+                {
+                    RandomNumber = random.Next(1, 49);
+                } while (drawNumbers.Contains(RandomNumber));
+                drawNumbers[i] = RandomNumber;
 
-            //}
-
-            draw.Numbers = "1,2,3,4,5,6";
-            //string numbers = string.Join<int>(',', drawNumbers);
-            //draw.Numbers = numbers;
+            }
+            string numbers = string.Join<int>(',', drawNumbers);
+            draw.Numbers = numbers;
             await _unitOfWork.Complete();
 
             await CheckForRightNumbers(draw);
@@ -49,8 +47,6 @@ namespace _6Draw.Web.Server.Services
         // Define the numbers of valid numbers between all played grid for one draw
         public async Task CheckForRightNumbers(Draw draw)
         {
-            //var playedGrids = _unitOfWork.PlayedGrids.Find(p => p.DrawId == draw.Id);
-
             int[] drawedNumbersTab = Array.ConvertAll(draw.Numbers.Split(','), int.Parse);
             IEnumerable<int> rightNumbers;
 
